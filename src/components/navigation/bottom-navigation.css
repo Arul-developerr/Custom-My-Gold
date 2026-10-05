@@ -1,0 +1,111 @@
+.app-shell {
+  --bottom-navigation-height: 74px;
+  --bottom-navigation-offset: 14px;
+  --bottom-navigation-clearance: 20px;
+  --navigation-glass-surface: rgba(255, 252, 245, .76);
+  --navigation-glass-filter: blur(20px) saturate(115%);
+}
+
+/* Shared clearance wins over older page-specific main padding. */
+.app-shell main.page-content-with-nav {
+  padding-bottom: calc(var(--bottom-navigation-height) + var(--bottom-navigation-offset) + var(--bottom-navigation-clearance) + env(safe-area-inset-bottom, 0px));
+}
+
+.app-shell .glass-bottom-navigation {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: calc(var(--bottom-navigation-offset) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(calc(100% - 32px), 432px);
+  height: var(--bottom-navigation-height);
+  padding: 5px;
+  isolation: isolate;
+  border: 1px solid rgba(255, 252, 245, .9);
+  border-radius: 999px;
+  background: var(--color-brand-white);
+  box-shadow: 0 8px 28px #011a0f14, 0 2px 7px #011a0f08, inset 0 0 0 1px #fffcf573;
+}
+
+@supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+  .app-shell .glass-bottom-navigation {
+    background: var(--navigation-glass-surface);
+    -webkit-backdrop-filter: var(--navigation-glass-filter);
+    backdrop-filter: var(--navigation-glass-filter);
+  }
+}
+
+.glass-nav-capsule {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-brand-light-gold) 52%, transparent);
+  box-shadow: inset 0 1px 0 #fffcf59c, inset 0 0 0 1px #c7a45a1c, 0 2px 6px #c7a45a12;
+}
+
+/* One frosted treatment for the shared header's three actions. */
+.app-shell header button.header-glass-control {
+  background: rgba(255, 252, 245, .14);
+  color: var(--color-brand-light-gold);
+  border-color: rgba(255, 252, 245, .42);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 245, .3), 0 3px 10px rgba(1, 26, 15, .12);
+  -webkit-backdrop-filter: blur(20px) saturate(115%);
+  backdrop-filter: blur(20px) saturate(115%);
+}
+
+.app-shell header button.header-glass-control:hover {
+  background: rgba(255, 252, 245, .23);
+}
+
+#root .glass-nav-link {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 999px;
+  color: var(--color-brand-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--motion-normal) var(--motion-easing), background-color var(--motion-normal) var(--motion-easing), scale var(--motion-fast) var(--motion-easing);
+}
+
+.glass-nav-icon { display: inline-flex; flex-shrink: 0; }
+
+#root .glass-nav-link svg {
+  flex-shrink: 0;
+  transition: color var(--motion-normal) var(--motion-easing);
+}
+
+#root .glass-nav-link[aria-current='page'] { color: var(--color-brand-text); }
+#root .glass-nav-link[aria-current='page'] svg {
+  color: color-mix(in srgb, var(--color-brand-champagne) 62%, var(--color-brand-primary));
+}
+#root .glass-nav-link:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: -3px;
+}
+#root .glass-nav-link:active { scale: .97; }
+
+@media (hover: hover) and (pointer: fine) {
+  #root .glass-nav-link:not([aria-current='page']):hover {
+    color: var(--color-brand-primary);
+    background: color-mix(in srgb, var(--color-brand-light-gold) 23%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .glass-nav-link:active { scale: 1; }
+}

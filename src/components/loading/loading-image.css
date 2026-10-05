@@ -1,0 +1,8 @@
+img.loading-image[data-image-state='loading'] { background-color:#e9e4d9; background-image:linear-gradient(105deg,transparent 35%,rgb(255 252 245 / 48%) 50%,transparent 65%); background-size:220% 100%; animation:skeleton-shimmer 1.8s ease-in-out infinite; animation-delay:180ms; color:transparent; }
+img.loading-image[data-image-state='error'] { background:var(--color-brand-cream); color:var(--color-brand-muted); font-size:11px; }
+img.loading-image[data-image-state='success'] { animation:image-content-reveal .28s cubic-bezier(.22,1,.36,1); }
+.loading-image-retry { position:absolute; z-index:15; inset:auto 8px 8px auto; padding:8px 12px; min-height:44px; max-width:calc(100% - 16px); border-radius:12px; background:var(--color-brand-cream); color:var(--color-brand-primary); border:1px solid var(--color-brand-border); font-size:11px; }
+@keyframes image-content-reveal { from { filter:opacity(.45); } to { filter:opacity(1); } }
+.loading-coin-artwork { transition:opacity .28s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion:reduce) { img.loading-image { animation:none !important; background-image:none !important; } }
+@media (prefers-reduced-motion:reduce) { .loading-coin-artwork { transition:none; } }

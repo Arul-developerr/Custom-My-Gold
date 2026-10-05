@@ -1,0 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Canonical CUSTOM MY GOLD brand palette */
+  --color-brand-primary: #011a0f;
+  --color-brand-cream: #f7f2e8;
+  --color-brand-white: #fffcf5;
+  --color-brand-champagne: #c7a45a;
+  --color-brand-light-gold: #e8d29a;
+  --color-brand-text: #132019;
+  --color-brand-muted: #68716b;
+  --color-brand-border: #ddd6c5;
+  --color-brand-positive: #2e8b57;
+
+  /* Existing utility names retained as aliases for current screens */
+  --color-forest-900: var(--color-brand-primary);
+  --color-forest-800: var(--color-brand-primary);
+  --color-forest-700: var(--color-brand-primary);
+  --color-forest-600: var(--color-brand-primary);
+  --color-green-primary: var(--color-brand-primary);
+  --color-green-secondary: var(--color-brand-primary);
+
+  --color-gold-500: var(--color-brand-champagne);
+  --color-gold-600: var(--color-brand-champagne);
+  --color-gold-400: var(--color-brand-light-gold);
+  --color-gold-300: var(--color-brand-light-gold);
+
+  --color-cream-100: var(--color-brand-cream);
+  --color-cream-200: var(--color-brand-white);
+  --color-ivory: var(--color-brand-white);
+  --color-white: var(--color-brand-white);
+
+  --color-ink-900: var(--color-brand-text);
+  --color-ink-700: var(--color-brand-text);
+  --color-muted-500: var(--color-brand-muted);
+  --color-muted-400: var(--color-brand-muted);
+
+  --color-line-200: var(--color-brand-border);
+  --color-line-100: var(--color-brand-border);
+
+  --color-success-bg: #e3f3e6;
+  --color-success-text: var(--color-brand-positive);
+  --color-error-bg: #fbe7e5;
+  --color-error-text: #b3261e;
+  --color-info-bg: #e4ecf7;
+  --color-info-text: #2854a3;
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--color-cream-100);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Mobile app shell */
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--color-cream-100);
+  position: relative;
+  box-shadow: 0 0 0 1px var(--color-line-200);
+}
+
+@media (min-width: 481px) {
+  .app-shell {
+    min-height: 100dvh;
+    margin-top: 0;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-200);
+  border-radius: 999px;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fade-slide-up 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in { animation: none; }
+}

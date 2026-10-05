@@ -1,0 +1,161 @@
+/* Scoped to new investment experiences; approved existing mobile pages stay intact. */
+.investment-product-design {
+  color: var(--color-brand-text);
+  background: var(--color-brand-cream);
+  --ip-shadow: 0 8px 28px color-mix(in srgb, var(--color-brand-primary) 6%, transparent);
+  --ip-gold-text: color-mix(in srgb, var(--color-brand-champagne) 58%, var(--color-brand-primary));
+}
+.investment-product-design .ip-content { padding: 18px 16px 24px; display: grid; gap: 22px; }
+.investment-product-design :is(h1,h2,h3) { font-family: var(--font-display); font-weight: 500; letter-spacing: -.025em; line-height: 1.18; overflow-wrap: anywhere; }
+.investment-product-design h1 { font-size: clamp(30px, 6vw, 40px); margin: 10px 0; }
+.investment-product-design h2 { font-size: 25px; margin-bottom: 12px; }
+.investment-product-design p { line-height: 1.6; }
+.investment-product-design .ip-heading > p:last-child { color: var(--color-brand-muted); font-size: 14px; max-width: 650px; }
+.investment-product-design .ip-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ip-gold-text); line-height: 1.5; }
+.investment-product-design .ip-back { display: inline-flex; width: fit-content; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; color: var(--color-brand-muted); }
+.investment-product-design .ip-panel { background: var(--color-brand-white); border: 1px solid var(--color-brand-border); border-radius: 22px; padding: 22px; box-shadow: var(--ip-shadow); min-width: 0; }
+.investment-product-design .ip-workspace, .investment-product-design .ip-education { display: grid; gap: 20px; min-width: 0; }
+.investment-product-design .ip-hero { position: relative; border-radius: 24px; min-height: 310px; background: var(--color-brand-primary); color: var(--color-brand-white); overflow: hidden; }
+.investment-product-design .ip-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.investment-product-design .ip-hero > div { position: relative; min-height: inherit; padding: 28px; background: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-primary) 95%, transparent), color-mix(in srgb, var(--color-brand-primary) 50%, transparent) 70%, transparent); display: flex; flex-direction: column; justify-content: center; align-items: start; }
+.investment-product-design .ip-hero h2 { font-size: 34px; max-width: 260px; margin: 16px 0; }
+.investment-product-design .ip-hero p:last-child { font-size: 14px; max-width: 260px; }
+.investment-product-design .ip-hero .ip-eyebrow { color: var(--color-brand-light-gold); }
+.investment-product-design .ip-calculator { display: flex; flex-direction: column; gap: 20px; }
+.investment-product-design .ip-calculator h2 { margin: 0; }
+.investment-product-design .ip-label, .investment-product-design .ip-input-field > label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.investment-product-design .ip-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.investment-product-design .ip-choices button { position: relative; isolation: isolate; flex: 1 1 auto; min-height: 44px; padding: 10px 12px; border: 1px solid var(--color-brand-border); border-radius: 12px; font-size: 12px; background: var(--color-brand-cream); transition: color var(--motion-normal) var(--motion-easing), border-color var(--motion-normal) var(--motion-easing); }
+.investment-product-design .ip-choices button[aria-pressed='true'] { border-color: var(--color-brand-champagne); color: var(--color-brand-white); }
+.investment-product-design .ip-choices .motion-tab-indicator { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--color-brand-primary); }
+.investment-product-design .ip-choices button > span:last-child { position: relative; display: block; }
+.investment-product-design .ip-choices small { display: block; font-size: 9px; margin-top: 4px; white-space: nowrap; }
+.investment-product-design .ip-plan-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.investment-product-design .ip-plan-choices button { padding-inline: 5px; }
+.investment-product-design .ip-plan-choices small { white-space: normal; }
+.investment-product-design .ip-input-wrap { display: flex; align-items: center; gap: 8px; border: 1px solid var(--color-brand-border); border-radius: 12px; padding: 0 16px; background: var(--color-brand-white); }
+.investment-product-design .ip-input-wrap:focus-within { outline: 2px solid var(--color-brand-champagne); outline-offset: 2px; }
+.investment-product-design .ip-input-wrap:has([aria-invalid='true']) { border-color: var(--color-error-text); }
+.investment-product-design .ip-input-wrap input { width: 100%; min-width: 0; min-height: 54px; font-size: 23px; font-weight: 500; outline: none; background: transparent; }
+.investment-product-design .ip-input-field > small { display: block; margin-top: 7px; color: var(--color-brand-muted); font-size: 11px; }
+.investment-product-design .ip-error { font-size: 12px; color: var(--color-error-text); margin-top: 8px; }
+.investment-product-design .ip-calculation { background: var(--color-brand-primary); border-radius: 16px; padding: 20px; color: var(--color-brand-white); }
+.investment-product-design .ip-calculation .ip-eyebrow { color: var(--color-brand-light-gold); }
+.investment-product-design .ip-summary { margin-block: 12px; display: grid; }
+.investment-product-design .ip-summary > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 11px; border-bottom: 1px solid color-mix(in srgb, var(--color-brand-muted) 18%, transparent); }
+.investment-product-design .ip-summary > div:last-child { border-bottom: 0; }
+.investment-product-design .ip-summary dt { font-size: 12px; color: var(--color-brand-muted); }
+.investment-product-design .ip-summary dd { text-align: right; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.investment-product-design .ip-calculation .ip-summary dt { color: var(--color-brand-light-gold); }
+.investment-product-design .ip-calculation .ip-summary dd { font-size: 18px; }
+.investment-product-design .ip-primary, .investment-product-design .ip-secondary { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-align: center; line-height: 1.4; }
+.investment-product-design .ip-primary { background: linear-gradient(115deg, var(--color-brand-light-gold), var(--color-brand-champagne)); color: var(--color-brand-primary); border: 1px solid var(--color-brand-champagne); }
+.investment-product-design .ip-secondary { border: 1px solid var(--color-brand-border); color: var(--color-brand-primary); }
+.investment-product-design :is(.ip-primary,.ip-secondary) svg { flex-shrink: 0; }
+.investment-product-design .ip-small { font-size: 11px; color: var(--color-brand-muted); }
+.investment-product-design .ip-disclosure { display: flex; gap: 10px; font-size: 11px; color: var(--color-brand-muted); padding: 8px 4px; }
+.investment-product-design .ip-disclosure > svg { flex-shrink: 0; margin-top: 2px; }
+.investment-product-design .ip-benefits { display: grid; gap: 16px; margin-top: 18px; font-size: 13px; }
+.investment-product-design .ip-benefits li { display: flex; gap: 10px; }
+.investment-product-design .ip-benefits svg { color: var(--color-brand-positive); flex-shrink: 0; }
+.investment-product-design .ip-steps { display: grid; gap: 18px; font-size: 13px; }
+.investment-product-design .ip-steps li { display: flex; align-items: center; gap: 14px; }
+.investment-product-design .ip-steps li > span { color: var(--ip-gold-text); border: 1px solid var(--color-brand-border); border-radius: 50%; padding: 8px; flex-shrink: 0; }
+.investment-product-design .ip-information { display: flex; gap: 16px; }
+.investment-product-design .ip-information > svg { flex-shrink: 0; color: var(--ip-gold-text); }
+.investment-product-design .ip-information h2 { font-size: 21px; }
+.investment-product-design .ip-information p { font-size: 13px; color: var(--color-brand-muted); }
+.investment-product-design .ip-product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.investment-product-design .ip-product-card { border-radius: 20px; overflow: hidden; background: var(--color-brand-white); border: 1px solid var(--color-brand-border); box-shadow: var(--ip-shadow); }
+.investment-product-design .ip-product-card a { display: flex; flex-direction: column; height: 100%; }
+.investment-product-design .ip-product-card img { width: 100%; height: 140px; object-fit: cover; }
+.investment-product-design .ip-product-card a > div { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+.investment-product-design .ip-product-card h2 { font-size: 22px; margin: 8px 0; }
+.investment-product-design .ip-product-card p:not(.ip-eyebrow) { font-size: 12px; color: var(--color-brand-muted); margin-bottom: 14px; }
+.investment-product-design .ip-product-card .ip-eyebrow { font-size: 8px; letter-spacing: .12em; }
+.investment-product-design .ip-card-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; margin-top: auto; min-height: 32px; }
+.investment-product-design .ip-featured-product { grid-column: 1 / -1; background: var(--color-brand-primary); color: var(--color-brand-white); }
+.investment-product-design .ip-featured-product a { flex-direction: row; }
+.investment-product-design .ip-featured-product img { width: 40%; height: auto; object-fit: cover; }
+.investment-product-design .ip-featured-product p:not(.ip-eyebrow), .investment-product-design .ip-featured-product .ip-eyebrow { color: var(--color-brand-light-gold); }
+.investment-product-design .ip-gateway-note { padding: 10px 8px; }
+.investment-product-design .ip-gateway-note h2 { margin-top: 12px; }
+.investment-product-design .ip-gateway-note > p:last-child { font-size: 14px; color: var(--color-brand-muted); max-width: 700px; }
+.investment-product-design .ip-history { display: grid; gap: 14px; }
+.investment-product-design .ip-history li { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.investment-product-design .ip-history small { color: var(--color-brand-muted); font-size: 11px; }
+.investment-product-design .ip-discovery-banner { background: var(--color-brand-primary); color: var(--color-brand-white); border-radius: 22px; padding: 26px; }
+.investment-product-design .ip-discovery-banner h2 { margin: 18px 0 10px; font-size: 30px; }
+.investment-product-design .ip-discovery-banner p { font-size: 13px; color: var(--color-brand-light-gold); max-width: 600px; }
+.investment-product-design .ip-demo-badge { font-size: 9px; letter-spacing: .14em; border: 1px solid var(--color-brand-champagne); border-radius: 999px; padding: 7px 10px; color: var(--color-brand-light-gold); }
+.investment-product-design .ip-filters { display: grid; gap: 20px; }
+.investment-product-design .ip-search-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.investment-product-design .ip-search { display: flex; align-items: center; gap: 8px; padding-inline: 12px; border: 1px solid var(--color-brand-border); border-radius: 12px; min-width: 0; flex: 1 1 200px; }
+.investment-product-design .ip-search input { width: 100%; min-width: 0; min-height: 46px; background: transparent; font-size: 13px; }
+.investment-product-design .ip-sort { display: flex; align-items: center; gap: 8px; font-size: 11px; flex: 1 1 200px; }
+.investment-product-design .ip-sort select { border: 1px solid var(--color-brand-border); border-radius: 12px; min-height: 44px; padding-inline: 12px; background: var(--color-brand-cream); font-size: 12px; flex: 1; min-width: 0; }
+.investment-product-design .ip-result-count { font-size: 12px; color: var(--color-brand-muted); }
+.investment-product-design .ip-instrument-grid { display: grid; gap: 16px; }
+.investment-product-design .ip-instrument-card { border: 1px solid var(--color-brand-border); border-radius: 20px; background: var(--color-brand-white); box-shadow: var(--ip-shadow); }
+.investment-product-design .ip-instrument-card > a { display: flex; flex-direction: column; height: 100%; padding: 22px; }
+.investment-product-design .ip-instrument-card h2 { font-size: 23px; margin: 18px 0 8px; }
+.investment-product-design .ip-card-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.investment-product-design .ip-category { display: inline-block; font-size: 11px; padding: 6px 10px; background: var(--color-brand-cream); color: var(--color-brand-primary); border-radius: 999px; }
+.investment-product-design .ip-risk { font-size: 10px; color: var(--ip-gold-text); }
+.investment-product-design .ip-symbol { font-size: 11px; letter-spacing: .1em; color: var(--color-brand-muted); }
+.investment-product-design .ip-performance h2 { margin-top: 22px; }
+.investment-product-design .ip-performance-value { font-size: 32px; font-weight: 500; color: var(--color-brand-positive); margin-bottom: 24px; }
+.investment-product-design .ip-performance-value span { display: block; color: var(--color-brand-muted); font-size: 11px; font-weight: 400; }
+.investment-product-design .ip-performance .ip-choice-field { margin-bottom: 24px; }
+.investment-product-design .ip-empty { display: grid; gap: 12px; }
+.investment-product-design .ip-review-grid { display: grid; gap: 20px; }
+.investment-product-design .ip-review-details .ip-summary dt { max-width: 48%; }
+.investment-product-design .ip-review-details .ip-summary dd { max-width: 52%; text-transform: none; }
+.investment-product-design .ip-assumptions { border-top: 1px solid var(--color-brand-border); padding-top: 20px; margin-block: 20px; }
+.investment-product-design .ip-assumptions p:last-child { font-size: 12px; color: var(--color-brand-muted); margin-top: 10px; }
+.investment-product-design .ip-review-action { align-self: start; display: grid; gap: 18px; }
+.investment-product-design .ip-review-total { font-size: 32px; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.investment-product-design .ip-review-action > p { font-size: 13px; }
+.investment-product-design .ip-review-action > .ip-review-total { font-size: 32px; }
+.investment-product-design .ip-review-notice { background: var(--color-brand-cream); padding: 16px; border-radius: 14px; }
+.investment-product-design .ip-success-mark { background: var(--color-brand-primary); color: var(--color-brand-light-gold); width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; }
+.investment-product-design .ip-confirmed { color: var(--color-brand-positive); }
+.investment-product-design :is(a,button,input,select):focus-visible { outline: 2px solid var(--color-brand-champagne); outline-offset: 4px; }
+.investment-product-design :is(a,button,input,select) { scroll-margin-block: 120px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .investment-product-design :is(.ip-product-card,.ip-instrument-card) { transition: transform var(--motion-normal) var(--motion-easing), box-shadow var(--motion-normal) var(--motion-easing); }
+  .investment-product-design :is(.ip-product-card,.ip-instrument-card):hover { transform: translateY(-3px); box-shadow: 0 12px 30px color-mix(in srgb, var(--color-brand-primary) 12%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .investment-product-design :is(.ip-primary,.ip-secondary):active { transform: scale(.98); }
+}
+@media screen and (min-width: 1024px) {
+  #root .investment-product-design { width: min(100%, 1280px); margin-inline: auto; }
+  #root .investment-product-design .app-shell { max-width: 1280px; width: 100%; min-height: calc(100dvh - 88px); box-shadow: none; }
+  #root .investment-product-design .app-shell > div:first-child { display: none; }
+  #root .investment-product-design .ip-content { padding: 28px 40px 48px; gap: 30px; }
+  #root .investment-product-design h1 { font-size: 46px; }
+  #root .investment-product-design .ip-heading > p:last-child { font-size: 16px; }
+  #root .investment-product-design .ip-workspace { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 30px; align-items: start; }
+  #root .investment-product-design .ip-hero { min-height: 520px; position: sticky; top: 112px; }
+  #root .investment-product-design .ip-hero > div { padding: 40px; }
+  #root .investment-product-design .ip-hero h2 { font-size: 46px; max-width: 320px; }
+  #root .investment-product-design .ip-hero p:last-child { font-size: 16px; max-width: 310px; }
+  #root .investment-product-design .ip-panel { padding: 30px; }
+  #root .investment-product-design .ip-education { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 30px; }
+  #root .investment-product-design .ip-information { grid-column: 1 / -1; }
+  #root .investment-product-design .ip-product-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
+  #root .investment-product-design .ip-product-card img { height: 200px; }
+  #root .investment-product-design .ip-product-card a > div { padding: 24px; }
+  #root .investment-product-design .ip-featured-product { grid-column: 1 / -1; }
+  #root .investment-product-design .ip-featured-product img { width: 40%; height: 300px; }
+  #root .investment-product-design .ip-featured-product a > div { justify-content: center; padding: 40px; }
+  #root .investment-product-design .ip-featured-product h2 { font-size: 40px; }
+  #root .investment-product-design .ip-featured-product .ip-card-link { margin-top: 20px; max-width: 140px; }
+  #root .investment-product-design .ip-featured-product p:not(.ip-eyebrow) { font-size: 16px; }
+  #root .investment-product-design .ip-instrument-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+  #root .investment-product-design .ip-search { flex-basis: 300px; }
+  #root .investment-product-design .ip-sort { flex: 0 0 240px; }
+  #root .investment-product-design .ip-review-grid { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 30px; }
+  #root .investment-product-design .ip-review-action { position: sticky; top: 112px; }
+}

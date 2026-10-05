@@ -1,0 +1,114 @@
+:root {
+  --motion-fast: 150ms;
+  --motion-normal: 240ms;
+  --motion-premium: 380ms;
+  --motion-cinematic: 600ms;
+  --motion-chart: 600ms;
+  --motion-stagger: 60ms;
+  --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-page-distance: 10px;
+  --motion-nav-page-distance: 20px;
+  --motion-page-exit: 260ms;
+  --motion-nav-stiffness: 380;
+  --motion-nav-damping: 36;
+  --motion-nav-mass: .8;
+  --motion-reveal-distance: 16px;
+  --motion-press-scale: .98;
+  --motion-icon-scale: .96;
+}
+
+#root button, #root a, #root input, #root textarea, #root select {
+  transition-property: color, background-color, border-color, opacity, transform, translate, scale, box-shadow;
+  transition-duration: var(--motion-normal);
+  transition-timing-function: var(--motion-easing);
+}
+#root button:not(:disabled):active { scale: var(--motion-press-scale); }
+#root button:not(:disabled):not(.absolute):active { translate: 0 0; }
+#root header button:active, #root button[aria-label]:not([aria-pressed]):active { scale: var(--motion-icon-scale); }
+#root button:disabled { scale: 1; translate: 0 0; }
+#root button { transition-duration: var(--motion-fast); }
+#root input:focus-visible, #root textarea:focus-visible, #root select:focus-visible {
+  outline-color: var(--color-brand-champagne);
+  border-color: var(--color-brand-champagne);
+  box-shadow: 0 0 0 2px #c7a45a1a;
+}
+#root div:has(> input):focus-within { border-color: var(--color-brand-champagne); }
+#root [data-motion-field], #root .invest-input-field { transition: border-color var(--motion-normal) var(--motion-easing), box-shadow var(--motion-normal) var(--motion-easing); }
+#root [data-motion-field]:focus-within { box-shadow: 0 0 0 2px #c7a45a1a; }
+#root header button { transition-duration: var(--motion-fast); }
+.motion-route .animate-in { animation: none; }
+.animate-in { animation-timing-function: var(--motion-easing); animation-duration: var(--motion-premium); }
+.motion-card { transition: translate var(--motion-normal) var(--motion-easing), box-shadow var(--motion-normal) var(--motion-easing); }
+@media (hover: hover) and (pointer: fine) {
+  #root button:not(:disabled):not([aria-pressed]):not(.absolute):hover { translate: 0 -1px; }
+  #root header button:hover, #root nav button:hover { translate: 0 0; }
+  #root .motion-card:hover { translate: 0 -2px; box-shadow: 0 6px 18px #011a0f14; }
+  #root .motion-gold:hover { box-shadow: inset 0 0 0 100px #fffcf51a, 0 3px 10px #011a0f12; }
+  #root .dash-text-link:hover > svg, #root .dash-account-link:hover > svg:last-child, #root .dash-list-row:hover > svg:last-child { translate: 2px 0; }
+}
+.motion-swap { position: relative; }
+.motion-swap-panel { min-width: 0; }
+.motion-count { position: relative; display: inline-grid; font-variant-numeric: tabular-nums; }
+.motion-count > [aria-hidden] { grid-area: 1 / 1; }
+.craft-cart-feedback { position: relative; }
+.craft-cart-feedback > p { position: absolute; left: 0; top: 1px; color: var(--color-brand-muted); font-size: 11px; line-height: 12px; pointer-events: none; }
+.motion-tab-indicator { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; }
+.dash-periods button, .motion-invest-periods button { position: relative; isolation: isolate; }
+#root .dash-periods button[aria-pressed='true'], #root .motion-invest-periods button[aria-pressed='true'] { background: transparent; box-shadow: none; }
+.dash-periods .motion-tab-indicator { background: var(--color-brand-cream); box-shadow: inset 0 -2px 0 var(--color-brand-champagne); }
+.motion-invest-periods .motion-tab-indicator { background: var(--color-brand-primary); }
+.dash-help-faq > button > svg:last-child { transition: rotate var(--motion-normal) var(--motion-easing); }
+.dash-help-faq > button[aria-expanded='true'] > svg:last-child { rotate: 180deg; }
+.dash-text-link > svg, .dash-account-link > svg:last-child, .dash-list-row > svg:last-child { transition: translate var(--motion-fast) var(--motion-easing); }
+.payment-status[data-motion-managed], .payment-details[data-motion-managed] { animation: none; }
+@media (max-width: 414px) { :root { --motion-page-distance: 8px; --motion-reveal-distance: 12px; } }
+[data-motion-segmented] { position: relative; isolation: isolate; }
+[data-motion-segmented]::before {
+  content: ''; position: absolute; top: var(--motion-segment-y); left: 0;
+  width: var(--motion-segment-width, 0px); height: var(--motion-segment-height, 0px);
+  transform: translateX(var(--motion-segment-x, 0px)); border-radius: 999px;
+  background: var(--color-brand-primary); pointer-events: none;
+  transition: transform var(--motion-normal) var(--motion-easing);
+}
+#root [data-motion-segmented] > button { position: relative; z-index: 1; }
+#root [data-motion-segmented] > button[aria-pressed='true'] { background: transparent; box-shadow: none; }
+.motion-loading { display: inline-flex; gap: 4px; align-items: center; height: 20px; }
+.motion-loading i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: motion-pulse 1.2s var(--motion-easing) infinite alternate; }
+.motion-loading i:nth-child(2) { animation-delay: 150ms; }
+.motion-loading i:nth-child(3) { animation-delay: 300ms; }
+.motion-skeleton { background: var(--color-brand-border); animation: motion-pulse 1.2s var(--motion-easing) infinite alternate; }
+@keyframes motion-pulse { from { opacity: .45; } to { opacity: 1; } }
+
+/* Native dialogs keep their focus trap and return focus while animating both directions. */
+#root dialog {
+  opacity: 0; transform: translateY(8px);
+  transition: opacity var(--motion-normal) var(--motion-easing), transform var(--motion-normal) var(--motion-easing), display var(--motion-normal) allow-discrete, overlay var(--motion-normal) allow-discrete;
+}
+#root dialog[open] { opacity: 1; transform: translateY(0); }
+#root dialog::backdrop { opacity: 0; transition: opacity var(--motion-normal) var(--motion-easing), display var(--motion-normal) allow-discrete, overlay var(--motion-normal) allow-discrete; }
+#root dialog[open]::backdrop { opacity: 1; }
+@starting-style { #root dialog[open] { opacity: 0; transform: translateY(8px); } #root dialog[open]::backdrop { opacity: 0; } }
+
+.home-quotes [role='region'] { scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+.home-quotes [role='region']::-webkit-scrollbar { display: none; }
+#root .motion-card:active { scale: var(--motion-press-scale); }
+.motion-route-stack { position: relative; width: 100%; min-width: 0; min-height: 100dvh; overflow-x: clip; overflow-anchor: none; isolation: isolate; }
+.motion-route-frame { width: 100%; min-width: 0; max-width: none; }
+.motion-route-frame[data-route-exiting] { pointer-events: none; }
+
+.app-shell.motion-navigation-host { display: contents; }
+#root .welcome-shell [class*='welcome-'], #root .onboarding-slide-wrapper { animation-duration: var(--motion-premium); animation-timing-function: var(--motion-easing); animation-delay: 0ms; }
+@keyframes onboarding-slide-in-right { from { opacity: 0; transform: translateX(var(--motion-page-distance)); } to { opacity: 1; transform: translateX(0); } }
+@keyframes onboarding-slide-in-left { from { opacity: 0; transform: translateX(calc(-1 * var(--motion-page-distance))); } to { opacity: 1; transform: translateX(0); } }
+@keyframes onboarding-fade-in { from { opacity: 0; transform: translateY(var(--motion-page-distance)); } to { opacity: 1; transform: translateY(0); } }
+@keyframes welcome-slide-up { from { opacity: 0; transform: translateY(var(--motion-page-distance)); } to { opacity: 1; transform: translateY(0); } }
+@keyframes welcome-card-up { from { opacity: 0; transform: translateY(var(--motion-page-distance)); } to { opacity: 1; transform: translateY(0); } }
+#root .motion-card img { transition: scale var(--motion-cinematic) var(--motion-easing); }
+@media (hover: hover) and (pointer: fine) { #root .motion-card:hover img { scale: 1.015; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  #root button:active { scale: 1 !important; }
+  #root .motion-card:hover, #root button:hover { translate: 0 0; }
+  #root .home-hero > img, #root .invest-hero > img { scale: 1; }
+  #root .dash-text-link > svg, #root .dash-account-link > svg:last-child, #root .dash-list-row > svg:last-child { translate: 0 0; }
+}

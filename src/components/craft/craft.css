@@ -1,0 +1,167 @@
+.craft-design { color:var(--color-brand-text); }
+.craft-design button,.craft-design a,.craft-design input,.craft-design select { -webkit-tap-highlight-color:transparent; }
+.craft-design main { padding-bottom:112px; }
+.craft-section { margin:20px 16px 0; min-width:0; }
+.craft-heading-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.craft-heading-row h2 { font-family:var(--font-display); font-size:clamp(23px,5.5cqi,27px); line-height:1.2; letter-spacing:-.035em; }
+.craft-heading-row p { color:var(--color-brand-muted); font-size:12px; line-height:1.45; margin-top:3px; }
+.craft-heading-row > button,.craft-control-heading > button { color:#885219; display:flex; align-items:center; gap:5px; min-height:44px; white-space:nowrap; font-size:12px; }
+.craft-eyebrow { font-size:10px; font-weight:600; letter-spacing:.2em; color:var(--color-brand-champagne); }
+.craft-hero { position:relative; margin:10px 12px 0; border-radius:22px; overflow:hidden; background:var(--color-brand-primary); color:var(--color-brand-white); box-shadow:0 7px 20px #5c3f1420; }
+.craft-hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.craft-hero::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#011a0ff2 0%,#011a0fbc 38%,#011a0f12 75%); pointer-events:none; }
+.craft-hero-copy { position:relative; z-index:1; padding:20px; width:70%; }
+.craft-hero .craft-eyebrow { display:inline-flex; border:1px solid var(--color-brand-champagne); border-radius:99px; padding:5px 9px; font-size:9px; white-space:nowrap; }
+.craft-hero h1 { font-family:var(--font-display); font-size:clamp(29px,8.4cqi,40px); line-height:1.05; letter-spacing:-.045em; margin-top:12px; }
+.craft-hero h1 + p { font-family:var(--font-display); font-size:clamp(12px,3.5cqi,16px); line-height:1.35; margin-top:10px; }
+.craft-hero-benefits { display:flex; gap:15px; margin-top:15px; width:max-content; }
+.craft-hero-benefits > div { text-align:center; }
+.craft-hero-benefits span { display:grid; place-items:center; width:32px; height:32px; margin:auto auto 5px; border:1px solid var(--color-brand-champagne); border-radius:50%; color:var(--color-brand-light-gold); }
+.craft-hero-benefits small { font-size:9px; line-height:1.15; display:block; }
+.craft-gold-button { display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:99px; padding:11px 18px; min-height:44px; background:linear-gradient(115deg,#f4d58e,#e7b456); border:1px solid #edc878; color:var(--color-brand-primary); font-size:13px; font-weight:600; box-shadow:0 3px 9px #80551a19; cursor:pointer; }
+.craft-hero .craft-gold-button { margin-top:16px; font-family:var(--font-display); font-size:14px; }
+.craft-hero-seal { position:absolute; z-index:1; top:14px; right:10px; display:flex; flex-direction:column; align-items:center; gap:3px; justify-content:center; width:64px; height:87px; border:1px solid var(--color-brand-light-gold); background:#011a0fb0; border-radius:50%; color:var(--color-brand-light-gold); font-family:var(--font-display); font-size:9px; line-height:1.15; text-align:center; }
+.craft-occasion-scroll { display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; padding:2px 2px 9px; }
+.craft-occasion-scroll::-webkit-scrollbar { display:none; }
+.craft-occasion-card { position:relative; flex:0 0 102px; scroll-snap-align:start; border:1px solid #e5dac6; border-radius:15px; background:var(--color-brand-white); overflow:hidden; text-align:left; box-shadow:0 3px 10px #b7924720; }
+.craft-occasion-card[aria-selected='true'] { border:2px solid var(--color-brand-champagne); box-shadow:0 3px 12px #bc8a2630; }
+.craft-occasion-photo,.craft-scene-image { background-image:url('/craft/occasions.jpg'); background-size:500% auto; background-repeat:no-repeat; }
+.craft-occasion-photo { display:block; height:94px; }
+.craft-occasion-label { display:flex; align-items:center; justify-content:space-between; gap:3px; padding:5px 8px; min-height:44px; font-size:11px; font-weight:500; }
+.craft-occasion-label i { position:absolute; top:81px; right:5px; display:grid; place-items:center; width:23px; height:23px; border:1px solid var(--color-brand-light-gold); border-radius:50%; background:var(--color-brand-primary); color:var(--color-brand-light-gold); }
+.craft-utility { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:7px 18px 0; font-size:11px; color:var(--color-brand-muted); }
+.craft-utility label,.craft-utility button { display:flex; align-items:center; gap:5px; min-height:44px; }
+.craft-utility input { accent-color:var(--color-brand-primary); width:16px; height:16px; }
+.craft-utility button { color:var(--color-brand-primary); }
+.craft-emotional-context { padding:12px 12px 0; }
+.craft-emotional-context h3 { font-family:var(--font-display); font-size:17px; line-height:1.3; }
+.craft-emotional-context p { color:var(--color-brand-muted); font-size:11px; line-height:1.4; margin-top:3px; }
+.craft-occasion-designer { background:var(--color-brand-white); border:1px solid #e8dec9; border-radius:18px; box-shadow:0 4px 15px #94702b0d; overflow:hidden; }
+.craft-editor-grid { display:grid; grid-template-columns:90px minmax(0,1fr); gap:10px; padding:12px; align-items:start; }
+.craft-tool-rail { display:flex; flex-direction:column; gap:5px; border-right:1px solid #e8dec9; padding-right:8px; }
+.craft-tool-rail button { display:flex; align-items:center; gap:5px; min-height:44px; border-radius:10px; padding:6px; text-align:left; font-size:10px; line-height:1.3; color:var(--color-brand-muted); }
+.craft-tool-rail svg { flex-shrink:0; }
+.craft-tool-rail [aria-pressed='true'] { color:var(--color-brand-primary); background:linear-gradient(120deg,#f4d793,#f1c673); box-shadow:inset 0 0 0 1px #e5bd67; font-weight:600; }
+.craft-editor-preview { min-width:0; }
+.craft-preview { min-width:0; text-align:center; }
+.craft-preview-scene { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at top,#ba984d,#011a0f 75%); min-height:230px; display:grid; place-items:center; border-radius:12px; padding:12px; }
+.craft-scene-image { position:absolute; z-index:-1; inset:0; opacity:.35; }
+.craft-coin-svg { width:100%; max-width:260px; height:auto; border-radius:50%; box-shadow:0 9px 15px #0004; }
+.craft-engraving { filter:drop-shadow(0 1px .1px #ffefbcb3); }
+.craft-preview figcaption { font-size:10px; margin-top:6px; color:var(--color-brand-muted); }
+.craft-preview figcaption span { color:var(--color-brand-champagne); padding-inline:3px; }
+.craft-preview-compact .craft-preview-scene { min-height:0; padding:10px; }
+.craft-side-selector { display:flex; background:#eee7d8; padding:3px; border-radius:99px; margin-top:9px; }
+.craft-side-selector button { flex:1; min-height:44px; border-radius:99px; font-size:12px; color:var(--color-brand-muted); }
+.craft-side-selector button[aria-pressed='true'] { color:var(--color-brand-white); font-weight:600; }
+.craft-editor-controls { grid-column:1/-1; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+.craft-control { min-width:0; }
+.craft-control:has(#coin-message) { grid-column:1/-1; }
+.craft-control-heading { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.craft-control h3,.craft-control label { font-size:12px; font-weight:600; }
+.craft-control h3 small { font-weight:400; color:var(--color-brand-muted); font-size:10px; }
+.craft-control-heading > span { color:var(--color-brand-muted); font-size:11px; }
+.craft-control-heading > button { font-size:10px; }
+.craft-control input,.craft-control select { border:1px solid #ccd0c9; border-radius:11px; min-height:44px; width:100%; font-size:13px; background:transparent; padding:9px 10px; margin-top:5px; }
+.craft-control select { cursor:pointer; }
+.craft-input-hint { font-size:10px; color:var(--color-brand-muted); margin-top:4px; }
+.craft-suggestion { color:#885219; font-size:10px; text-align:left; min-height:44px; line-height:1.4; }
+.craft-suggestion span { font-style:italic; }
+.craft-choice-grid { display:flex; gap:5px; flex-wrap:wrap; }
+.craft-choice-grid button { position:relative; flex:1 0 32px; display:grid; place-items:center; min-height:44px; padding:4px; border:1px solid #e9ddc7; border-radius:10px; color:var(--color-brand-text); }
+.craft-choice-grid [aria-pressed='true'] { border:2px solid #947039; background:#f8e6be; box-shadow:0 2px 4px #89632118; }
+.craft-choice-check { position:absolute; right:2px; bottom:2px; }
+.craft-rings { position:relative; display:inline-flex; width:28px; }
+.craft-rings svg:last-child { position:absolute; left:9px; top:0; }
+.craft-initials { font-family:var(--font-display); font-size:25px; line-height:1; }
+.craft-purity-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.craft-purity-grid button { display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid #e8dec9; border-radius:14px; padding:9px; min-height:58px; background:var(--color-brand-white); text-align:left; }
+.craft-purity-grid strong { display:block; font-size:14px; font-weight:500; }
+.craft-purity-grid small { display:block; font-size:10px; color:var(--color-brand-muted); }
+.craft-purity-grid [aria-pressed='true'],.craft-weight-grid [aria-pressed='true'] { color:var(--color-brand-white); background:var(--color-brand-primary); border:2px solid var(--color-brand-champagne); box-shadow:0 2px 8px #bda35b30; }
+.craft-purity-grid [aria-pressed='true'] small { color:var(--color-brand-light-gold); }
+.craft-mini-coin { display:grid; place-items:center; flex-shrink:0; width:29px; height:29px; border:1px solid #cda052; border-radius:50%; font-family:var(--font-display); color:#805012; background:radial-gradient(circle at 30% 20%,#fff4c4,#efc769,#b77b22); box-shadow:inset 0 0 0 2px #f4db96,0 2px 4px #0002; font-size:11px; }
+.craft-weight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:9px; }
+.craft-weight-grid button { min-height:44px; border:1px solid #e8dec9; border-radius:99px; background:var(--color-brand-white); font-size:13px; }
+.craft-heading-row:has(.craft-guide-link) { flex-wrap:wrap; }
+.craft-price-summary { display:grid; grid-template-columns:1fr 1.4fr; align-items:center; gap:8px; background:var(--color-brand-white); border:1px solid #e8dec9; border-radius:18px; padding:13px; margin:16px 16px 0; box-shadow:0 4px 15px #94702b0d; }
+.craft-price-summary > div { border-right:1px solid #e8dec9; padding-right:8px; }
+.craft-price-summary p { font-size:11px; }
+.craft-price-summary strong { display:block; font-size:23px; line-height:1.3; }
+.craft-price-summary small { display:block; color:var(--color-brand-muted); font-size:10px; }
+.craft-price-summary button { padding-inline:10px; font-family:var(--font-display); font-size:13px; white-space:nowrap; }
+.craft-price-note { font-size:10px; line-height:1.5; color:var(--color-brand-muted); margin-top:6px; }
+.craft-price-summary .craft-price-note { grid-column:1/-1; font-size:9px; }
+.craft-trust { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--color-brand-primary); color:var(--color-brand-white); margin:15px 16px 6px; padding:12px 8px; border-radius:16px; }
+.craft-trust > div { display:flex; gap:6px; align-items:center; justify-content:center; border-right:1px solid #c7a45a38; font-size:9px; line-height:1.4; }
+.craft-trust > div:last-child { border:0; }
+.craft-trust svg { color:var(--color-brand-light-gold); flex-shrink:0; }
+.craft-error { margin:10px 16px; color:var(--color-error-text); font-size:12px; line-height:1.5; }
+.craft-dialog { width:min(420px,calc(100vw - 28px)); max-height:85dvh; margin:auto; border:1px solid #dfc68e; border-radius:20px; padding:20px; background:var(--color-brand-white); color:var(--color-brand-text); overflow-y:auto; }
+.craft-dialog::backdrop { background:#011a0f80; }
+.craft-dialog-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+.craft-dialog h2 { font-family:var(--font-display); font-size:23px; line-height:1.2; }
+.craft-dialog-heading button { display:grid; place-items:center; min-width:44px; min-height:44px; border-radius:50%; background:var(--color-brand-cream); }
+.craft-design-list { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.craft-design-list button { display:flex; align-items:center; gap:8px; min-height:54px; padding:9px; font-size:12px; border:1px solid #e8dec9; border-radius:12px; }
+.craft-design-list [aria-pressed='true'] { background:#f8e6be; border-color:#947039; }
+.craft-occasion-list { display:grid; gap:8px; }
+.craft-occasion-list button { padding:12px; border:1px solid #e8dec9; border-radius:12px; text-align:left; }
+.craft-occasion-list strong { display:block; font-family:var(--font-display); font-size:18px; }
+.craft-occasion-list span { font-size:12px; color:var(--color-brand-muted); }
+.craft-purity-guide > div { padding:12px 0; border-bottom:1px solid #e8dec9; }
+.craft-purity-guide p,.craft-checkout-note { font-size:12px; color:var(--color-brand-muted); line-height:1.6; margin-top:8px; }
+.craft-review-body { padding:12px 16px; }
+.craft-text-link { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:12px; color:#885219; }
+.craft-review-body > .craft-eyebrow { margin-top:14px; }
+.craft-review-body h1 { font-family:var(--font-display); font-size:30px; line-height:1.2; margin-top:6px; letter-spacing:-.03em; }
+.craft-review-body h1 small { font-size:22px; }
+.craft-review-subtitle { font-size:13px; color:var(--color-brand-muted); margin-top:7px; }
+.craft-review-coins { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0; }
+.craft-config-details { padding:9px 13px; background:var(--color-brand-white); border:1px solid #e8dec9; border-radius:14px; }
+.craft-config-details > div { display:grid; grid-template-columns:1fr 1.5fr; gap:10px; border-bottom:1px solid #e8dec9; padding:8px 0; }
+.craft-config-details > div:last-child { border:0; }
+.craft-config-details dt { font-size:11px; color:var(--color-brand-muted); }
+.craft-config-details dd { font-size:12px; text-align:right; overflow-wrap:anywhere; }
+.craft-config-details dd small { display:block; font-size:10px; color:var(--color-brand-muted); margin-top:3px; }
+.craft-review-price { background:#eee6d680; padding:14px; border-radius:15px; margin:16px 0; }
+.craft-review-price p { font-size:12px; }
+.craft-review-price strong { display:block; font-size:25px; }
+.craft-review-price small { color:var(--color-brand-muted); font-size:11px; line-height:1.5; display:block; }
+.craft-full-button { width:100%; margin-top:10px; }
+.craft-outline-button { display:flex; justify-content:center; min-height:44px; padding:10px; border:1px solid var(--color-brand-champagne); border-radius:99px; font-size:13px; }
+.craft-design button:disabled { opacity:.45; cursor:not-allowed; }
+.craft-review-body .craft-trust { margin-inline:0; }
+.craft-cart-item { padding:12px; background:var(--color-brand-white); border:1px solid #e8dec9; border-radius:18px; margin-top:15px; }
+.craft-cart-item-heading { display:flex; justify-content:space-between; align-items:center; }
+.craft-cart-item-heading h2 { font-family:var(--font-display); font-size:18px; }
+.craft-cart-item-heading button { min-width:44px; min-height:44px; display:grid; place-items:center; }
+.craft-cart-item-content { display:grid; grid-template-columns:95px minmax(0,1fr); gap:12px; align-items:start; }
+.craft-cart-item .craft-config-details { border:0; padding:0; }
+.craft-cart-item .craft-config-details > div { grid-template-columns:1fr; gap:2px; }
+.craft-cart-item .craft-config-details dd { text-align:left; }
+.craft-cart-item .craft-config-details .craft-face-details:last-of-type { display:block; }
+.craft-cart-item strong[data-motion-value] { font-size:21px; display:block; margin-top:8px; }
+.craft-empty-cart { padding:40px 12px; text-align:center; }
+.craft-empty-cart > svg { margin:auto; color:var(--color-brand-champagne); }
+.craft-empty-cart h2 { font-family:var(--font-display); font-size:25px; margin-top:14px; }
+.craft-empty-cart p { font-size:13px; color:var(--color-brand-muted); margin:8px 0 18px; }
+@container (min-width:440px) {
+  .craft-occasion-card { flex-basis:calc((100% - 32px)/5); }
+  .craft-editor-grid { grid-template-columns:86px minmax(0,1fr) 169px; gap:8px; padding:10px; }
+  .craft-editor-controls { grid-column:auto; display:block; }
+  .craft-control { margin-bottom:6px; }
+  .craft-editor-preview .craft-preview-scene { min-height:250px; padding:6px; }
+  .craft-control-heading > button { font-size:9px; }
+  .craft-control h3,.craft-control label { font-size:10px; }
+  .craft-control h3 small { font-size:8px; }
+  .craft-choice-grid { gap:3px; }
+  .craft-choice-grid button { flex-basis:30px; }
+  .craft-purity-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .craft-purity-grid button { padding:7px 5px; gap:4px; }
+  .craft-purity-grid small { font-size:8px; }
+  .craft-mini-coin { width:24px; height:24px; }
+  .craft-weight-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+@media (hover:hover) and (pointer:fine) { .craft-hero > img { transition:scale var(--motion-cinematic) var(--motion-easing); } .craft-hero:hover > img { scale:1.015; } }
+@media (prefers-reduced-motion:reduce) { .craft-hero > img { scale:1 !important; transition:none; } }

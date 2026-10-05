@@ -1,0 +1,19 @@
+import type { PaymentFields } from '../../types/payment';
+import { formatCurrency } from '../../data/goldData';
+type FormProps = { fields: PaymentFields; onChange: (key: keyof PaymentFields, value: string) => void; onBlur: (key: keyof PaymentFields) => void; errors: Partial<Record<keyof PaymentFields | 'wallet', string>>; disabled: boolean };
+function Input({ field, label, placeholder, props, type = 'text', inputMode, maxLength }: { field: keyof PaymentFields; label: string; placeholder: string; props: FormProps; type?: string; inputMode?: 'numeric' | 'text'; maxLength?: number }) {
+  const error = props.errors[field];
+  return <div className="payment-field"><label htmlFor={`payment-${field}`}>{label}</label><input id={`payment-${field}`} type={type} placeholder={placeholder} inputMode={inputMode} maxLength={maxLength} value={props.fields[field]} autoComplete="off" disabled={props.disabled} onChange={event => props.onChange(field, event.target.value)} onBlur={() => props.onBlur(field)} aria-invalid={Boolean(error)} aria-describedby={error ? `payment-${field}-error` : undefined} />{error && <p id={`payment-${field}-error`} className="payment-error">{error}</p>}</div>;
+}
+export function UPIPaymentForm(props: FormProps) {
+  return <><Input field="upi" label="Demo UPI ID" placeholder="demo@demo" props={props} maxLength={80} /><p className="payment-help">Use a fictional ID only. No UPI request will be sent.</p><button type="button" className="payment-text-button" disabled={props.disabled} onClick={() => props.onChange('upi', 'demo@demo')}>Use demo UPI ID</button></>;
+}
+export function CardPaymentForm(props: FormProps) {
+  return <><Input field="cardNumber" label="Demo Card Number" placeholder="4242 4242 4242 4242" props={props} inputMode="numeric" maxLength={19} /><div className="payment-field-pair"><Input field="expiry" label="Expiry (MM/YY)" placeholder="12/30" props={props} maxLength={5} /><Input field="cvv" label="Demo CVV" placeholder="123" props={props} type="password" inputMode="numeric" maxLength={3} /></div><Input field="cardholder" label="Demo Cardholder Name" placeholder="Demo Customer" props={props} maxLength={70} /><button type="button" className="payment-text-button" disabled={props.disabled} onClick={() => { props.onChange('cardNumber', '4242 4242 4242 4242'); props.onChange('expiry', '12/30'); props.onChange('cvv', '123'); props.onChange('cardholder', 'Demo Customer'); }}>Use demo card details</button><p className="payment-help">Enter fictional details only. These fields are never saved or sent.</p></>;
+}
+export function NetBankingForm(props: FormProps) {
+  return <div className="payment-field"><label htmlFor="payment-bank">Select Bank</label><select id="payment-bank" value={props.fields.bank} disabled={props.disabled} onChange={event => props.onChange('bank', event.target.value)} onBlur={() => props.onBlur('bank')} aria-invalid={Boolean(props.errors.bank)} aria-describedby={props.errors.bank ? 'payment-bank-error' : undefined}><option value="">Choose your demo bank</option>{['SBI', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'Other'].map(bank => <option key={bank}>{bank}</option>)}</select>{props.errors.bank && <p id="payment-bank-error" className="payment-error">{props.errors.bank}</p>}<p className="payment-help">No bank login or banking redirect is required.</p></div>;
+}
+export function DemoWallet({ amount, balance }: { amount: number; balance: number }) {
+  return <div className="payment-wallet"><p className="payment-eyebrow">DEMO BALANCE</p><strong>{formatCurrency(balance)}</strong><dl><div><dt>Amount to Pay</dt><dd>{formatCurrency(amount)}</dd></div><div><dt>Remaining Balance</dt><dd>{formatCurrency(Math.max(0, balance - amount))}</dd></div></dl>{balance < amount && <p className="payment-error" role="alert">Insufficient demo balance. Choose another method.</p>}</div>;
+}

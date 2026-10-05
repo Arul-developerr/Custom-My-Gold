@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/brand/custom-my-gold-emblem.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CUSTOM MY GOLD</title>
+  <!-- A small HTML shell remains visible while the JavaScript runtime itself downloads. -->
+  <style>
+#app-boot [hidden]{display:none!important}
+    html,body{margin:0;background:#f7f2e8}#app-boot{max-width:480px;margin:auto;min-height:100vh;background:#f7f2e8;font-family:system-ui,sans-serif;color:#132019}#app-boot header{height:100px;background:#011a0f;display:flex;align-items:center;gap:12px;padding:0 22px;box-sizing:border-box;color:#fffcf5}#app-boot header img{width:54px;height:54px;object-fit:contain}#app-boot header span{font-family:Georgia,serif;font-size:18px}#app-boot main{padding:18px;display:grid;gap:22px}.boot-block{display:block;background:#e9e4d9;border-radius:8px;height:14px;width:100%}.boot-lines{display:grid;gap:12px}.boot-lines .boot-block:last-child{width:65%}.boot-title{height:38px;width:75%}.boot-card{border-radius:22px;background:#fffcf5;padding:22px;display:grid;gap:18px}.boot-hero{height:200px;background:#193328}.boot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.boot-grid .boot-block{height:120px;border-radius:14px}.boot-ticker{height:66px;border-radius:25px}.boot-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#app-boot[data-kind='account']{max-width:1180px}#app-boot[data-kind='account'] .boot-hero{height:350px}#app-boot[data-kind='account'] .boot-ticker{display:none}#app-boot[data-kind='form'] .boot-hero{height:160px}#app-boot[data-kind='form'] .boot-grid{grid-template-columns:1fr}#app-boot[data-kind='form'] .boot-grid .boot-block{height:54px}#boot-error{padding:24px;line-height:1.6}#boot-error button{border:0;border-radius:999px;background:#011a0f;color:#fffcf5;padding:12px 24px;min-height:44px;font:inherit}@media(min-width:1024px){#app-boot{max-width:1280px}#app-boot main{padding:32px 40px}.boot-hero{height:430px}.boot-grid .boot-block{height:200px}}
+  </style>
+</head>
+
+<body>
+  <div id="root"><div id="app-boot" aria-busy="true">
+    <p class="boot-status" role="status">Opening CUSTOM MY GOLD…</p>
+    <header><img src="/brand/custom-my-gold-emblem.png" alt="" width="54" height="54" /><span>CUSTOM MY GOLD</span></header>
+    <main aria-hidden="true"><span class="boot-block boot-ticker"></span><div class="boot-lines"><span class="boot-block boot-title"></span><span class="boot-block"></span></div><div class="boot-card boot-hero"></div><div class="boot-grid"><span class="boot-block"></span><span class="boot-block"></span><span class="boot-block"></span><span class="boot-block"></span></div><div class="boot-card"><div class="boot-lines"><span class="boot-block"></span><span class="boot-block"></span></div></div></main>
+    <div id="boot-error" hidden><p>Unable to open the app. Check your connection and try again.</p><button type="button" onclick="location.reload()">Retry</button></div>
+    <noscript><p>Please enable JavaScript to open CUSTOM MY GOLD.</p></noscript>
+  </div></div>
+  <script>
+    (() => {
+      const boot = document.getElementById('app-boot');
+      boot.dataset.kind = location.pathname.startsWith('/profile') || location.pathname === '/notifications' ? 'account' : ['/signup','/signin','/otp','/save','/sell','/checkout/payment'].includes(location.pathname) ? 'form' : 'commerce';
+      window.addEventListener('error', event => {
+        if (event.target instanceof HTMLScriptElement && boot.isConnected) {
+          boot.setAttribute('aria-busy','false'); boot.querySelector('main').hidden = true;
+          boot.querySelector('.boot-status').textContent = 'Unable to open the app.';
+          document.getElementById('boot-error').hidden = false;
+        }
+      }, true);
+    })();
+  </script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

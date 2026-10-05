@@ -1,0 +1,24 @@
+/* Sign in shares the registration surface, spacing and typography. */
+.signin-shell .signup-artwork img { object-position: 70% center; }
+.signin-options { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-block: -4px; }
+.signin-options .signup-checkbox { gap: 9px; white-space: nowrap; }
+.signin-recovery { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--color-brand-primary); font-size: 12px; font-weight: 500; cursor: pointer; }
+.signin-divider { display: flex; align-items: center; gap: 12px; margin-top: 25px; margin-bottom: 17px; }
+.signin-divider > span { height: 1px; flex: 1; background: var(--color-brand-border); }
+.signin-divider p { margin: 0; color: var(--color-brand-muted); font-size: 11px; }
+.signin-providers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.signin-providers button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; border: 1px solid var(--color-brand-border); border-radius: 12px; background: var(--color-brand-white); color: var(--color-brand-text); font-size: 13px; font-weight: 500; cursor: pointer; }
+.signin-providers button:disabled { opacity: .5; cursor: wait; }
+.signin-provider-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.signin-demo-note { margin: 12px 0 0; text-align: center; font-size: 11px; line-height: 1.6; color: var(--color-brand-muted); }
+.signin-shell .signup-existing { gap: 8px; flex-wrap: wrap; }
+@media (hover: hover) and (pointer: fine) {
+  .signin-recovery:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .signin-providers button:not(:disabled):hover { border-color: var(--color-brand-champagne); background: var(--color-brand-cream); }
+}
+@media (min-width: 1024px) {
+  .signin-shell { min-height: max(800px, 100dvh); }
+  .signin-shell .signup-artwork img { object-position: 70% center; }
+  .signin-shell .signup-story-shade { background: linear-gradient(180deg, rgb(1 26 15 / 88%), rgb(1 26 15 / 8%) 45%, rgb(1 26 15 / 12%) 65%, rgb(1 26 15 / 90%)); }
+  .signin-shell .signup-entry h1 { font-size: clamp(42px, 3.4vw, 52px); }
+}

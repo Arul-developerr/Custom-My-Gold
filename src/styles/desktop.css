@@ -1,0 +1,418 @@
+/* The approved phone/tablet styles remain the base. All changes here start at 1024px. */
+@media screen and (min-width: 1024px) {
+  #root .desktop-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--color-brand-primary);
+    color: var(--color-brand-white);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-brand-champagne) 30%, transparent);
+  }
+  #root .desktop-navigation-inner {
+    position: relative;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 32px;
+    min-height: 88px;
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr) 160px;
+    align-items: center;
+    gap: 24px;
+  }
+  #root .desktop-navigation header,
+  #root .desktop-navigation header > div:first-child { display: contents; }
+  #root .desktop-navigation header > div:first-child > button { grid-column: 1; grid-row: 1; gap: 12px; }
+  #root .desktop-navigation header .font-display { font-size: 20px; letter-spacing: .035em; }
+  #root .desktop-navigation header button span > span:last-child { font-size: 8px; letter-spacing: .16em; margin-top: 6px; }
+  #root .desktop-navigation header > div:first-child > div { grid-column: 3; grid-row: 1; justify-content: end; gap: 12px; }
+  #root .desktop-navigation header button[aria-label='My profile'] { width: 40px; height: 40px; }
+  #root .desktop-navigation header > div:not(:first-child) > div { max-width: 520px; left: auto; right: 32px; width: min(520px, calc(100vw - 64px)); }
+  #root .desktop-navigation-links { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 2.4vw, 36px); }
+  #root .desktop-navigation-links a { position: relative; padding-block: 30px; font-size: 14px; color: var(--color-brand-cream); text-decoration: none; }
+  #root .desktop-navigation-links a[aria-current] { color: var(--color-brand-light-gold); }
+  #root .desktop-navigation-links a:hover { color: var(--color-brand-light-gold); }
+  #root .desktop-navigation-indicator { position: absolute; bottom: 21px; height: 2px; inset-inline: 0; background: var(--color-brand-champagne); border-radius: 2px; }
+  #root .desktop-navigation :focus-visible { outline: 2px solid var(--color-brand-light-gold); outline-offset: 4px; }
+  #root .glass-bottom-navigation { display: none; }
+
+  /* A single content boundary keeps large monitors calm and readable. */
+  #root .home-design,
+  #root .dashboard-design,
+  #root .payment-design { width: min(100%, 1280px); margin-inline: auto; }
+  #root .home-design .app-shell,
+  #root .dashboard-design .app-shell,
+  #root .payment-design .app-shell,
+  #root .gold-receipt-page .app-shell,
+  #root .motion-route-frame > .app-shell:has(> .motion-route) {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    min-height: calc(100dvh - 88px);
+    box-shadow: none;
+  }
+  #root .home-design .app-shell > div:first-child,
+  #root .dashboard-design .app-shell > div:first-child { display: none; }
+  #root .app-shell main.page-content-with-nav,
+  #root .home-design .app-shell main,
+  #root .dashboard-design .app-shell main { padding-bottom: 56px; }
+  #root .motion-route-frame > .app-shell > main { padding: 32px 40px 56px; }
+  #root .motion-route-frame > .app-shell > div.relative > header:not(:has(button[aria-label='Go back'])) { display: none; }
+  #root .motion-route-frame > .app-shell > div.relative > header:has(button[aria-label='Go back']) { background: transparent; padding: 16px 40px 0; }
+  #root .motion-route-frame > .app-shell > div.relative > header:has(button[aria-label='Go back']) > div:last-child { display: none; }
+
+  #root .home-design .home-quotes { grid-column: 1 / -1; margin: 0; max-width: 100%; }
+  #root .home-design .home-quotes > div { padding: 18px 64px 18px 20px; border: 1px solid var(--color-brand-border); border-radius: 16px; }
+  #root .home-design .home-quotes .home-quotes-scroll > div { flex: 0 0 25%; min-width: 0; padding-inline: 20px; gap: 14px; }
+  #root .home-design .home-quotes img,
+  #root .home-design .home-quotes .home-quotes-scroll > div > span { width: 40px; height: 40px; }
+  #root .home-design .home-quotes p:first-child { font-size: 13px; }
+  #root .home-design .home-quotes p:nth-child(2) { font-size: 19px; }
+  #root .home-design .home-quotes p:nth-child(2) span { font-size: 12px; }
+  #root .home-design .home-quotes div.text-brand-positive { font-size: 12px; }
+  #root .home-design .home-quotes button { width: 36px; height: 36px; right: 18px; }
+
+  /* Home: editorial hero beside the wallet, then a four-card discovery row. */
+  #root .home-design:not(.invest-design):not(.craft-design) main > .animate-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+    gap: 28px;
+    padding: 28px 32px 0;
+  }
+  #root .home-design .home-hero { grid-column: 1; grid-row: 2; margin: 0; border-radius: 20px; }
+  #root .home-design .home-hero > div.relative { padding: 36px; min-height: 430px; }
+  #root .home-design .home-hero > div.relative > div { max-width: 70%; }
+  #root .home-design .home-hero p:first-child { font-size: 10px; padding: 6px 10px; margin-bottom: 18px; }
+  #root .home-design .home-hero h1 { font-size: clamp(46px, 4.1vw, 62px); }
+  #root .home-design .home-hero h1 + p { font-size: 16px; margin-top: 22px; }
+  #root .home-design .home-hero h1 + p + p { font-size: 14px; margin-top: 5px; }
+  #root .home-design .home-hero button { margin-top: 24px; min-height: 46px; padding: 12px 20px; font-size: 14px; gap: 16px; }
+  #root .home-design .home-hero-note { padding: 24px 18px; font-size: 10px; }
+  #root .home-design .home-hero-dots { bottom: 18px; left: 36px; }
+  #root .home-design .home-worlds { grid-column: 1 / -1; margin: 8px 0 0; }
+  #root .home-design .home-worlds > div:first-child { margin-bottom: 20px; gap: 24px; }
+  #root .home-design .home-worlds h2 { font-size: 36px; letter-spacing: -.035em; }
+  #root .home-design .home-worlds h2 + p { font-size: 14px; margin-top: 6px; }
+  #root .home-design .home-worlds > div:first-child button { font-size: 14px; gap: 8px; }
+  #root .home-design .home-worlds > div:nth-child(2) { gap: 22px; }
+  #root .home-design .home-worlds > div:nth-child(2) > button { grid-template-rows: 200px 1fr; border-radius: 16px; }
+  #root .home-design .home-worlds button > div:first-child { height: 200px; }
+  #root .home-design .home-worlds button img { border-radius: 16px 16px 0 0; }
+  #root .home-design .home-worlds button > div:first-child span { width: 40px; height: 40px; right: 16px; bottom: -16px; }
+  #root .home-design .home-worlds button > div:first-child svg { width: 20px; height: 20px; }
+  #root .home-design .home-worlds button > div:last-child { min-height: 114px; padding: 22px 20px 20px; }
+  #root .home-design .home-worlds h3 { font-size: 24px; letter-spacing: -.03em; }
+  #root .home-design .home-worlds h3 + p { font-size: 14px; margin-top: 8px; max-width: 24ch; }
+  #root .home-design .home-portfolio { grid-column: 2; grid-row: 2; margin: 0; padding: 28px; border-radius: 20px; display: flex; flex-direction: column; }
+  #root .home-design .home-portfolio-heading { flex-wrap: wrap; gap: 12px; }
+  #root .home-design .home-portfolio-icon { width: 46px; height: 46px; }
+  #root .home-design .home-portfolio-icon svg { width: 24px; }
+  #root .home-design .home-portfolio h2 { font-size: 23px; }
+  #root .home-design .home-portfolio-heading p { font-size: 12px; margin-top: 5px; }
+  #root .home-design .home-portfolio-heading button { order: 3; width: 100%; justify-content: space-between; margin: 12px 0 0; padding: 11px 16px; font-size: 12px; }
+  #root .home-design .home-portfolio-heading button svg { width: 18px; }
+  #root .home-design .home-portfolio-stats { flex: 1; grid-template-columns: 1fr 1fr; gap: 18px 12px; margin-top: 24px; padding: 18px; border-radius: 12px; }
+  #root .home-design .home-balance-icon { display: none; }
+  #root .home-design .home-portfolio-stats p { font-size: 11px; }
+  #root .home-design .home-portfolio-stats strong { font-size: 26px; margin-top: 5px; }
+  #root .home-design .home-portfolio-stats small { font-size: 14px; }
+  #root .home-design .home-value { padding-left: 12px; }
+  #root .home-design .home-portfolio-chart { min-width: 0; }
+  #root .home-design .home-portfolio-chart svg { height: 76px !important; }
+  #root .home-design .home-performance { justify-self: end; }
+  #root .home-design .home-performance span { font-size: 12px; padding: 7px 9px; }
+  #root .home-design .home-performance svg { width: 14px; height: 14px; }
+  #root .home-design .home-performance p { font-size: 10px; margin-top: 8px; }
+  #root .home-design .home-coin { grid-column: 1; margin: 0; border-radius: 16px; }
+  #root .home-design .home-coin > div { min-height: 300px; grid-template-columns: 1.1fr .9fr; height: 100%; }
+  #root .home-design .home-coin > div > div:first-child { padding: 28px; }
+  #root .home-design .home-coin p:first-child { font-size: 10px; }
+  #root .home-design .home-coin h2 { font-size: 30px; margin-top: 14px; }
+  #root .home-design .home-coin h2 + p { font-size: 13px; line-height: 1.6; margin-top: 12px; }
+  #root .home-design .home-coin button { font-size: 13px; margin-top: 20px; padding: 11px 18px; gap: 14px; }
+  #root .home-design .home-coin button svg { width: 18px; }
+  #root .home-design .home-coin > div > div:last-child > div:last-child { width: 48px; height: 100%; top: 0; left: 0; right: auto; padding: 0; }
+  #root .home-design .home-savings { grid-column: 2; margin: 0; }
+  #root .home-design .home-savings > button { border-radius: 16px; min-height: 300px; height: 100%; }
+  #root .home-design .home-savings > button > div:last-child { max-width: 100%; padding: 28px; }
+  #root .home-design .home-savings h2 { font-size: 28px; max-width: 15ch; }
+  #root .home-design .home-savings p { font-size: 13px; margin-top: 14px; }
+  #root .home-design .home-savings span { margin-top: 24px; padding: 10px 16px; font-size: 13px; }
+
+  /* Invest: one shared calculator, right of the metal information. */
+  #root .home-design.invest-design main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr); gap: 24px; padding: 28px 32px 56px; align-content: start; }
+  #root .invest-design .invest-body { display: contents; }
+  #root .invest-design .invest-hero { grid-column: 1; grid-row: 2; margin: 0; min-height: 340px; border-radius: 20px; }
+  #root .invest-design .invest-hero-content { padding: 30px; width: 76%; }
+  #root .invest-design .invest-hero .invest-eyebrow { font-size: 11px; }
+  #root .invest-design .invest-hero h1 { font-size: 54px; margin-top: 14px; }
+  #root .invest-design .invest-hero-copy { font-size: 24px; margin-top: 18px; }
+  #root .invest-design .invest-hero-benefits { gap: 28px; margin-top: 28px; }
+  #root .invest-design .invest-hero-benefits > div { font-size: 11px; }
+  #root .invest-design .invest-hero-benefits span { width: 38px; height: 38px; margin-bottom: 8px; }
+  #root .invest-design .invest-metal-selector { grid-column: 2; grid-row: 2; align-self: start; }
+  #root .invest-design .invest-metal-selector button { min-height: 66px; gap: 14px; }
+  #root .invest-design .invest-metal-selector strong { font-size: 23px; }
+  #root .invest-design .invest-metal-selector small { font-size: 11px; }
+  #root .invest-design .invest-metal-selector img { width: 40px; height: 40px; }
+  #root .invest-design .invest-price-card { grid-column: 1; grid-row: 3; margin: 0; padding: 24px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; border: 1px solid var(--color-brand-border); border-radius: 16px; }
+  #root .invest-design .invest-current-price { gap: 14px; }
+  #root .invest-design .invest-current-price > img { width: 44px; height: 52px; }
+  #root .invest-design .invest-current-price p { font-size: 13px; }
+  #root .invest-design .invest-current-price strong { font-size: 30px; }
+  #root .invest-design .invest-current-price strong small,
+  #root .invest-design .invest-current-price span { font-size: 12px; }
+  #root .invest-design .invest-price-chart { grid-column: 1 / -1; grid-row: 2; border: 0; padding: 0; }
+  #root .invest-design .invest-price-chart svg { height: 100px !important; }
+  #root .invest-design .invest-price-chart path[stroke],
+  #root .home-design .home-portfolio-chart path[stroke] { vector-effect: non-scaling-stroke; }
+  #root .invest-design .invest-price-chart button { font-size: 11px; min-width: 40px; min-height: 30px; padding: 6px; }
+  #root .invest-design .invest-price-status { border: 0; padding: 0; }
+  #root .invest-design .invest-price-status > span { font-size: 10px; padding: 7px 10px; }
+  #root .invest-design .invest-price-status p,
+  #root .invest-design .invest-price-status small { font-size: 10px; }
+  #root .invest-design .invest-calculator { grid-column: 2; grid-row: 2 / 4; margin: 90px 0 0; padding: 22px; border-radius: 16px; align-self: start; }
+  #root .invest-design .invest-mode-toggle button { font-size: 17px; min-height: 48px; }
+  #root .invest-design .invest-form-heading,
+  #root .invest-design .invest-input-row label { font-size: 17px; margin: 20px 0 12px; }
+  #root .invest-design .invest-presets { gap: 8px; }
+  #root .invest-design .invest-presets button { font-size: 12px; min-height: 46px; }
+  #root .invest-design .invest-input-row { grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
+  #root .invest-design .invest-input-field { min-height: 58px; padding: 8px 16px; }
+  #root .invest-design .invest-input-field input { font-size: 28px; }
+  #root .invest-design .invest-preview { justify-content: start; padding: 14px 18px; gap: 16px; }
+  #root .invest-design .invest-preview svg { width: 34px; }
+  #root .invest-design .invest-preview p { font-size: 12px; }
+  #root .invest-design .invest-preview strong { font-size: 20px; }
+  #root .invest-design .invest-summary { padding: 24px 16px 16px; }
+  #root .invest-design .invest-summary-values { padding-bottom: 24px; gap: 14px; }
+  #root .invest-design .invest-summary-values p { font-size: 10px; }
+  #root .invest-design .invest-summary-values strong { font-size: 30px; }
+  #root .invest-design .invest-summary-values small { font-size: 10px; }
+  #root .invest-design .invest-gold-button { min-height: 50px; font-size: 20px; }
+  #root .invest-design .invest-error { font-size: 13px; margin-bottom: 14px; }
+  #root .invest-design .invest-options,
+  #root .invest-design .invest-trust { grid-column: 1 / -1; margin: 12px 0 0; }
+  #root .invest-design .invest-eyebrow { font-size: 11px; }
+  #root .invest-design .invest-section-heading h2 { font-size: 34px; }
+  #root .invest-design .invest-section-heading > button { font-size: 14px; }
+  #root .invest-design .invest-muted { font-size: 14px; margin-top: 8px; }
+  #root .invest-design .invest-options-grid { gap: 22px; margin-top: 22px; }
+  #root .invest-design .invest-option-card { grid-template-rows: 150px 1fr; border-radius: 16px; }
+  #root .invest-design .invest-option-card img { height: 150px; }
+  #root .invest-design .invest-option-card > div { padding: 18px 54px 20px 20px; min-height: 118px; }
+  #root .invest-design .invest-option-card h3 { font-size: 21px; }
+  #root .invest-design .invest-option-card p { font-size: 13px; line-height: 1.5; margin-top: 8px; }
+  #root .invest-design .invest-option-card span { width: 32px; height: 32px; right: 16px; bottom: 20px; }
+  #root .invest-design .invest-trust { padding: 26px 22px; border-radius: 16px; }
+  #root .invest-design .invest-trust > div { padding-inline: 26px; }
+  #root .invest-design .invest-trust svg { width: 28px; height: 28px; margin-bottom: 12px; }
+  #root .invest-design .invest-trust h3 { font-size: 20px; }
+  #root .invest-design .invest-trust p { font-size: 13px; margin-top: 8px; }
+
+  /* Craft: large live preview on the left; the original editing controls on the right. */
+  #root .home-design.craft-design main:has(#coin-designer) { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 28px; padding: 28px 32px 56px; }
+  #root .craft-design .craft-hero { grid-column: 1 / -1; margin: 0; border-radius: 20px; }
+  #root .craft-design .craft-hero-copy { padding: 36px; max-width: 650px; width: 65%; }
+  #root .craft-design .craft-hero .craft-eyebrow { font-size: 11px; padding: 6px 12px; }
+  #root .craft-design .craft-hero h1 { font-size: 56px; margin-top: 20px; }
+  #root .craft-design .craft-hero h1 + p { font-size: 22px; margin-top: 18px; }
+  #root .craft-design .craft-hero-benefits { gap: 28px; margin-top: 20px; }
+  #root .craft-design .craft-hero-benefits span { width: 40px; height: 40px; margin-bottom: 8px; }
+  #root .craft-design .craft-hero-benefits small { font-size: 11px; }
+  #root .craft-design .craft-hero .craft-gold-button { margin-top: 22px; font-size: 17px; padding: 12px 24px; }
+  #root .craft-design .craft-hero-seal { width: 94px; height: 122px; right: 26px; top: 26px; font-size: 12px; }
+  #root .craft-design .craft-section { grid-column: 1 / -1; margin: 4px 0 0; }
+  #root .craft-design .craft-heading-row { margin-bottom: 18px; gap: 24px; }
+  #root .craft-design .craft-heading-row h2 { font-size: 32px; }
+  #root .craft-design .craft-heading-row p { font-size: 14px; margin-top: 8px; }
+  #root .craft-design .craft-heading-row > button { font-size: 14px; }
+  #root .craft-design .craft-occasion-scroll { gap: 18px; }
+  #root .craft-design .craft-occasion-card { flex-basis: calc((100% - 72px) / 5); border-radius: 16px; }
+  #root .craft-design .craft-occasion-photo { height: 160px; }
+  #root .craft-design .craft-occasion-label { min-height: 56px; padding: 14px 16px; font-size: 14px; }
+  #root .craft-design .craft-occasion-label i { width: 32px; height: 32px; top: 144px; right: 12px; }
+  #root .craft-design .craft-utility { grid-column: 1 / -1; margin: -12px 0 0; font-size: 13px; }
+  #root .craft-design .craft-emotional-context { padding: 24px 24px 0; }
+  #root .craft-design .craft-emotional-context h3 { font-size: 24px; }
+  #root .craft-design .craft-emotional-context p { font-size: 13px; margin-top: 7px; }
+  #root .craft-design .craft-editor-grid { grid-template-columns: minmax(0, 1.1fr) minmax(340px, 1fr); gap: 24px 32px; padding: 24px; }
+  #root .craft-design .craft-tool-rail { grid-column: 1 / -1; grid-row: 1; flex-direction: row; border-right: 0; border-bottom: 1px solid var(--color-brand-border); padding: 0 0 16px; gap: 10px; }
+  #root .craft-design .craft-tool-rail button { flex: 1; font-size: 13px; justify-content: center; gap: 10px; min-height: 48px; padding: 10px; }
+  #root .craft-design .craft-editor-preview { grid-column: 1; grid-row: 2; }
+  #root .craft-design .craft-editor-preview .craft-preview-scene { min-height: 430px; padding: 32px; }
+  #root .craft-design .craft-editor-preview .craft-coin-svg { max-width: 360px; }
+  #root .craft-design .craft-preview figcaption { font-size: 12px; margin-top: 12px; }
+  #root .craft-design .craft-side-selector { margin-top: 18px; }
+  #root .craft-design .craft-side-selector button { min-height: 48px; font-size: 14px; }
+  #root .craft-design .craft-editor-controls { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; gap: 18px; }
+  #root .craft-design .craft-control { margin: 0; }
+  #root .craft-design .craft-control h3,
+  #root .craft-design .craft-control label { font-size: 14px; }
+  #root .craft-design .craft-control h3 small,
+  #root .craft-design .craft-control-heading > span,
+  #root .craft-design .craft-input-hint { font-size: 12px; }
+  #root .craft-design .craft-control-heading > button { font-size: 12px; }
+  #root .craft-design .craft-control input,
+  #root .craft-design .craft-control select { font-size: 16px; min-height: 48px; margin-top: 8px; padding: 12px; }
+  #root .craft-design .craft-choice-grid { gap: 8px; }
+  #root .craft-design .craft-choice-grid button { min-height: 54px; flex-basis: 44px; }
+  #root .craft-design .craft-suggestion { font-size: 12px; }
+  #root .craft-design .craft-section[aria-labelledby='purity-heading'] { grid-column: 1; }
+  #root .craft-design .craft-purity-grid { gap: 12px; }
+  #root .craft-design .craft-purity-grid button { min-height: 78px; gap: 8px; padding: 12px 8px; }
+  #root .craft-design .craft-purity-grid small { font-size: 10px; }
+  #root .craft-design .craft-mini-coin { width: 30px; height: 30px; font-size: 12px; }
+  #root .craft-design .craft-weight-grid { gap: 10px; margin-top: 16px; }
+  #root .craft-design .craft-weight-grid button { min-height: 48px; font-size: 14px; }
+  #root .craft-design .craft-price-summary { grid-column: 2; align-self: end; grid-template-columns: 1fr; gap: 18px; margin: 0; padding: 26px; }
+  #root .craft-design .craft-price-summary > div { border-right: 0; border-bottom: 1px solid var(--color-brand-border); padding: 0 0 18px; }
+  #root .craft-design .craft-price-summary p { font-size: 13px; }
+  #root .craft-design .craft-price-summary strong { font-size: 32px; margin-top: 6px; }
+  #root .craft-design .craft-price-summary small { font-size: 12px; }
+  #root .craft-design .craft-price-summary button { font-size: 16px; }
+  #root .craft-design .craft-price-summary .craft-price-note { font-size: 11px; }
+  #root .craft-design .craft-trust { grid-column: 1 / -1; margin: 0; padding: 22px; border-radius: 14px; }
+  #root .craft-design .craft-trust > div { font-size: 13px; gap: 12px; }
+  #root .craft-design .craft-error { grid-column: 1 / -1; margin: 0; }
+  #root .craft-design .craft-dialog { width: min(560px, calc(100vw - 64px)); padding: 28px; }
+
+  /* Preview and cart keep the same configuration and checkout handlers. */
+  #root .craft-design .craft-review-body { padding: 28px 32px 56px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); gap: 18px 32px; }
+  #root .craft-design .craft-review-body > .craft-text-link,
+  #root .craft-design .craft-review-body > .craft-eyebrow,
+  #root .craft-design .craft-review-body > h1,
+  #root .craft-design .craft-review-subtitle,
+  #root .craft-design .craft-cart-feedback { grid-column: 1 / -1; margin: 0; }
+  #root .craft-design .craft-review-body h1 { font-size: 40px; }
+  #root .craft-design .craft-review-subtitle { font-size: 15px; }
+  #root .craft-design .craft-cart-items { grid-column: 1; grid-row: 5 / span 3; }
+  #root .craft-design .craft-cart-item { padding: 24px; margin: 0 0 20px; }
+  #root .craft-design .craft-cart-item-heading h2 { font-size: 24px; }
+  #root .craft-design .craft-cart-item-content { grid-template-columns: 160px minmax(0, 1fr); gap: 24px; margin-top: 14px; }
+  #root .craft-design .craft-config-details dt,
+  #root .craft-design .craft-config-details dd { font-size: 13px; }
+  #root .craft-design .craft-cart-item .craft-config-details > div { grid-template-columns: 1fr 1.6fr; gap: 12px; }
+  #root .craft-design .craft-cart-item .craft-config-details dd { text-align: right; }
+  #root .craft-design .craft-review-price { grid-column: 2; margin: 0; padding: 26px; align-self: start; }
+  #root .craft-design .craft-review-price strong { font-size: 32px; }
+  #root .craft-design .craft-review-price p { font-size: 14px; }
+  #root .craft-design .craft-review-price small { font-size: 12px; margin-top: 8px; }
+  #root .craft-design .craft-review-body > .craft-full-button { grid-column: 2; margin: 0; align-self: start; font-size: 15px; }
+  #root .craft-design .craft-empty-cart { grid-column: 1 / -1; padding-block: 80px; }
+  #root .craft-design .craft-review-coins { grid-column: 1; grid-row: 5 / span 3; margin: 0; }
+  #root .craft-design .craft-review-coins .craft-preview-scene { min-height: 300px; padding: 24px; }
+  #root .craft-design .craft-review-body > .craft-config-details { grid-column: 2; }
+  #root .craft-design .craft-review-body > .craft-outline-button { grid-column: 2; }
+
+  /* Profile uses its existing sections; removed performance/savings widgets stay removed. */
+  #root .dashboard-design .dash-content { padding: 40px 32px 56px; }
+  #root .dashboard-design .dash-greeting { margin-bottom: 32px; }
+  #root .dashboard-design .dash-dashboard-grid { grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); gap: 32px; align-items: start; }
+  #root .dashboard-design .dash-primary-column,
+  #root .dashboard-design .dash-secondary-column { display: contents; }
+  #root .dashboard-design .dash-portfolio { grid-column: 1 / -1; padding: 32px 36px; display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 60px; }
+  #root .dashboard-design .dash-portfolio-top { grid-column: 1 / -1; }
+  #root .dashboard-design .dash-wealth { grid-column: 1; font-size: 64px; margin: 22px 0 10px; }
+  #root .dashboard-design .dash-portfolio-return { grid-column: 1; }
+  #root .dashboard-design .dash-portfolio .dash-facts { grid-column: 2; grid-row: 2 / 4; margin: 0; padding: 24px 0 0; border: 0; gap: 24px; align-items: center; }
+  #root .dashboard-design .dash-portfolio .dash-facts dt { font-size: 12px; }
+  #root .dashboard-design .dash-portfolio .dash-facts dd { font-size: 22px; }
+  #root .dashboard-design .dash-portfolio-bottom { grid-column: 1 / -1; margin-top: 24px; padding-top: 14px; }
+  #root .dashboard-design .dash-quick-actions { grid-column: 1 / -1; padding: 0 0 24px; gap: 20px; }
+  #root .dashboard-design .dash-quick-actions a { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; row-gap: 3px; text-align: left; align-content: center; justify-items: start; padding: 16px; min-height: 86px; border: 1px solid var(--color-brand-border); }
+  #root .dashboard-design .dash-quick-actions a > svg { grid-column: 1; grid-row: 1 / 3; width: 26px; height: 26px; }
+  #root .dashboard-design .dash-quick-actions strong { grid-column: 2; font-size: 14px; }
+  #root .dashboard-design .dash-quick-actions span { grid-column: 2; font-size: 12px; }
+  #root .dashboard-design .dash-ledger-section { grid-column: 1; grid-row: 3; }
+  #root .dashboard-design .dash-primary-column > section:nth-of-type(3) { grid-column: 2; grid-row: 3; }
+  #root .dashboard-design .dash-primary-column > section:nth-of-type(4) { grid-column: 2; grid-row: 4; }
+  #root .dashboard-design .dash-stories { grid-column: 1; grid-row: 4; padding: 28px; border: 1px solid var(--color-brand-border); border-radius: 12px; background: var(--color-brand-white); }
+  #root .dashboard-design .dash-account { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; padding-top: 12px; }
+  #root .dashboard-design .dash-account > .dash-section-heading { grid-column: 1 / -1; }
+  #root .dashboard-design .dash-account-link { min-height: 64px; }
+  #root .dashboard-design .dash-holding { padding: 22px 0; }
+  #root .dashboard-design .dash-holding dl { justify-content: space-between; padding-left: 31px; }
+  #root .dashboard-design .dash-holding strong,
+  #root .dashboard-design .dash-holding p > span { font-size: 15px; }
+  #root .dashboard-design .dash-list-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto 16px; gap: 12px; }
+  #root .dashboard-design .dash-list-value { max-width: none; }
+  #root .dashboard-design .dash-detail-grid { grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); gap: 32px; }
+  #root .dashboard-design .dash-content > .dash-list .dash-list-row { grid-template-columns: 40px minmax(0, 1fr) 160px 20px; padding: 20px 24px; background: var(--color-brand-white); }
+  #root .dashboard-design .dash-form { max-width: 800px; }
+  #root .dashboard-design .dash-record-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  #root .dashboard-design .dash-record-list > .dash-empty { grid-column: 1 / -1; }
+
+  /* Checkout: order details on the left; payment and its action on the right. */
+  #root .payment-design .payment-header { padding: 18px 32px 0; background: transparent; color: var(--color-brand-primary); }
+  #root .payment-design .payment-header > div,
+  #root .payment-design .payment-header > svg { display: none; }
+  #root .payment-design .payment-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(360px, 1fr); gap: 20px 32px; padding: 18px 32px 64px; align-items: start; }
+  #root .payment-design .payment-body > .payment-eyebrow,
+  #root .payment-design .payment-body > h1,
+  #root .payment-design .payment-body > .payment-subtitle,
+  #root .payment-design .payment-body > .payment-demo-label { grid-column: 1 / -1; margin: 0; }
+  #root .payment-design .payment-body h1 { font-size: 42px; }
+  #root .payment-design .payment-eyebrow { font-size: 11px; }
+  #root .payment-design .payment-subtitle { font-size: 14px; }
+  #root .payment-design .payment-demo-label { font-size: 10px; justify-self: start; }
+  #root .payment-design .payment-panel { margin: 0; padding: 28px; border-radius: 14px; }
+  #root .payment-design .payment-panel[aria-label='Order Summary'] { grid-column: 1; grid-row: 5; }
+  #root .payment-design .payment-breakdown { grid-column: 1; grid-row: 6 / 8; }
+  #root .payment-design .payment-panel:has(.payment-methods) { grid-column: 2; grid-row: 5 / 7; }
+  #root .payment-design .payment-action { grid-column: 2; grid-row: 7; position: static; transform: none; max-width: none; padding: 0; border: 0; background: transparent; backdrop-filter: none; }
+  #root .payment-design .payment-action p { font-size: 12px; margin-top: 12px; }
+  #root .payment-design .payment-action small { font-size: 10px; }
+  #root .payment-design .payment-panel h2,
+  #root .payment-design .payment-methods legend { font-size: 26px; }
+  #root .payment-design .payment-product { padding-top: 24px; }
+  #root .payment-design .payment-product p:not(.payment-eyebrow),
+  #root .payment-design .payment-product span,
+  #root .payment-design dl > div { font-size: 14px; }
+  #root .payment-design .payment-breakdown dd { font-size: 14px; }
+  #root .payment-design .payment-breakdown .payment-total dd { font-size: 28px; }
+  #root .payment-design .payment-methods label { padding: 16px; min-height: 76px; }
+  #root .payment-design .payment-methods strong { font-size: 14px; }
+  #root .payment-design .payment-methods small { font-size: 12px; }
+  #root .payment-design .payment-field label,
+  #root .payment-design .payment-field input,
+  #root .payment-design .payment-field select { font-size: 14px; }
+  #root .payment-design .payment-help { font-size: 12px; }
+  #root .payment-design .payment-status,
+  #root .payment-design .payment-empty { grid-column: 1 / -1; width: min(100%, 720px); justify-self: center; padding: 40px; }
+  #root .payment-design .payment-failure { grid-column: 2; grid-row: 8; margin: 0; }
+  #root .gold-receipt-page .gold-receipt-stage { max-width: 520px; margin: 24px auto 0; }
+  #root .gold-receipt-page .gold-receipt-navigation { padding-inline: 32px; }
+  #root .gold-receipt-page main { padding-bottom: 56px; }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  #root .home-design:not(.invest-design):not(.craft-design) main > .animate-in { grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 22px; }
+  #root .home-design .home-hero > div.relative { padding: 28px; }
+  #root .home-design .home-portfolio { padding: 22px; }
+  #root .home-design .home-portfolio h2 { font-size: 20px; }
+  #root .home-design .home-portfolio-stats { padding: 14px; }
+  #root .home-design .home-portfolio-stats strong { font-size: 23px; }
+  #root .home-design .home-coin > div > div:first-child { padding: 22px; }
+  #root .home-design .home-coin h2 { font-size: 26px; }
+  #root .home-design .home-coin > div { grid-template-columns: 1.25fr .75fr; }
+  #root .home-design .home-savings h2 { font-size: 26px; }
+  #root .invest-design .invest-hero h1 { font-size: 48px; }
+  #root .invest-design .invest-calculator { padding: 18px; }
+  #root .invest-design .invest-summary-values strong { font-size: 26px; }
+  #root .craft-design .craft-hero h1 { font-size: 48px; }
+  #root .craft-design .craft-editor-grid { gap: 24px; }
+  #root .craft-design .craft-tool-rail button { font-size: 12px; gap: 6px; }
+  #root .craft-design .craft-section[aria-labelledby='purity-heading'] .craft-heading-row { flex-wrap: wrap; }
+  #root .craft-design .craft-purity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #root .craft-design .craft-occasion-photo { height: 130px; }
+  #root .craft-design .craft-occasion-label i { top: 114px; }
+}
+
+@media screen and (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #root .home-design .home-worlds button:hover,
+  #root .invest-design .invest-option-card:hover { translate: 0 -2px; }
+}
+
+@media print {
+  #root .desktop-navigation { display: none; }
+}
