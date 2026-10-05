@@ -12,7 +12,7 @@ import type { InvestmentKind } from './types/investments';
 import { RouteLoadingBoundary } from './components/loading/RouteLoadingBoundary';
 
 import { ProfileSetup } from './pages/ProfileSetup';
-import { profileCompletion } from './utils/profileSetup';
+import { resolvePostAuthDestination } from './utils/authDestination';
 import { Onboarding } from "./pages/Onboarding";
 import { Welcome } from "./pages/Welcome";
 import { SignIn } from "./pages/SignIn";
@@ -91,8 +91,12 @@ const ACCOUNT_PAGES = [
 ];
 
 function RootRedirect() {
-  const { isAuthenticated, user, dashboardAccount } = useApp();
-  return <Navigate to={isAuthenticated ? profileCompletion(user, dashboardAccount.addresses).complete ? "/home" : "/onboarding/profile" : "/welcome"} replace />;
+  return <Navigate to={resolvePostAuthDestination(useApp())} replace />;
+}
+
+function OnboardingEntry() {
+  const state = useApp();
+  return state.isAuthenticated ? <Navigate to={resolvePostAuthDestination(state)} replace /> : <Onboarding />;
 }
 
 function AppRoutes() {
@@ -100,8 +104,8 @@ function AppRoutes() {
   return (
     <RouteTransition><RouteLoadingBoundary><Routes location={location}>
       <Route path="/" element={<RootRedirect />} />
-      <Route path="/onboarding" element={<Onboarding />} />
-      <Route path="/onboarding/profile" element={<RequireAuth><ProfileSetup /></RequireAuth>} />
+      <Route path="/onboarding" element={<OnboardingEntry />} />
+      <Route path="/onboarding/profile" element={<RequireAuth allowIncomplete><ProfileSetup /></RequireAuth>} />
       <Route path="/welcome" element={<Welcome />} />
       <Route path="/signin" element={<SignIn />} />
       <Route path="/signup" element={<SignUp />} />

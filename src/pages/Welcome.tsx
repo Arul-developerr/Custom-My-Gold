@@ -74,10 +74,6 @@ export function Welcome() {
               <small>TURNING GOLD INTO YOUR FUTURE</small>
             </div>
           </div>
-          <button type="button" className="welcome-skip-btn" id="welcome-skip-button"
-            onClick={() => navigate('/signin')}>
-            Skip <ArrowRight size={15} aria-hidden="true" />
-          </button>
         </header>
 
         <m.div className="welcome-story-copy" variants={entrance}>

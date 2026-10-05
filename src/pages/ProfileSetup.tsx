@@ -15,7 +15,7 @@ import { maskIdentifier } from '../services/otpService';
 import './ProfileSetup.css';
 
 export function ProfileSetup() {
-  const { user, dashboardAccount, saveProfileSetup } = useApp();
+  const { user, dashboardAccount, saveProfileSetup, logout } = useApp();
   const navigate = useMotionNavigate();
   const [params, setParams] = useSearchParams();
   const { reduced, config } = useMotionSettings();
@@ -27,6 +27,7 @@ export function ProfileSetup() {
   const [reading, setReading] = useState(false);
   const reader = useRef<FileReader | null>(null);
   const submitting = useRef(false);
+  const completedHere = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => () => reader.current?.abort(), []);
   const completion = profileCompletion(user, dashboardAccount.addresses);
@@ -66,13 +67,14 @@ export function ProfileSetup() {
     try {
       const complete = visibleStep === 'address';
       saveProfileSetup({ ...personal, fullName: personal.fullName.trim(), city: address.city, profileSetupAddressId: address.id, profileSetupStep: complete ? 'complete' : 'address', profileCompleted: complete }, { ...address, name: personal.fullName.trim() }, complete);
+      completedHere.current = complete;
       setFailure(''); setParams({ step: complete ? 'complete' : 'address' }); window.scrollTo({ top: 0, behavior: 'instant' });
     } catch { setFailure('Your changes could not be saved. Please try again.'); }
     finally { submitting.current = false; setSaving(false); }
   }
   const field = (name: string, label: string, value: string, onChange: (value: string) => void, type = 'text', autoComplete?: string) => <label className="setup-field">{label}<input name={name} type={type} value={value} onChange={event => onChange(event.target.value)} autoComplete={autoComplete} max={type === 'date' ? profileToday() : undefined} maxLength={name === 'postalCode' ? 12 : 180} inputMode={name === 'postalCode' && address.country?.toLowerCase() === 'india' ? 'numeric' : undefined} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `setup-error-${name}` : undefined} />{errors[name] && <small id={`setup-error-${name}`} className="setup-error">{errors[name]}</small>}</label>;
 
-  if (completion.complete && !requested) return <Navigate to="/home" replace />;
+  if (completion.complete && !completedHere.current && requested !== 'complete') return <Navigate to="/home" replace />;
   return <main className="profile-setup-shell">
     <aside className="setup-story"><div className="setup-brand"><BrandMark size={54} /><span>CUSTOM MY GOLD<small>TURNING GOLD INTO YOUR FUTURE</small></span></div><div className="setup-editorial"><p className="setup-eyebrow">A PERSONAL BEGINNING</p><h1>Your story.<br />A <em>golden</em> future.</h1><p>A little saved. A moment celebrated.<br />A journey that is yours.</p><Diamond size={24} strokeWidth={1} /></div></aside>
     <section className="setup-entry" aria-label="Profile setup"><div className="setup-topline">{visibleStep !== 'personal' ? <button type="button" onClick={() => { setErrors({}); setParams({ step: visibleStep === 'complete' ? 'address' : 'personal' }); }}><ChevronLeft size={18} />Back</button> : <span>WELCOME TO YOUR GOLD JOURNEY</span>}<span>0{visibleStep === 'personal' ? 1 : visibleStep === 'address' ? 2 : 3} / 03</span></div>
@@ -86,6 +88,7 @@ export function ProfileSetup() {
           {failure && <p role="alert" className="setup-error">{failure}</p>}<PrimaryButton type="submit" icon={false} loading={saving || reading}>{reading ? 'Preparing photo…' : saving ? 'Saving…' : failure ? 'Try again' : visibleStep === 'personal' ? 'Continue' : 'Save & continue'}</PrimaryButton><p className="setup-note">Your details are saved to your account in this browser.</p>
         </form></>}
       </div></Swap>
+      <button type="button" className="setup-signout" onClick={() => { logout(); navigate('/signin', { replace: true }); }}>Sign out</button>
     </section>
   </main>;
 }

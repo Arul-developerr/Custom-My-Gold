@@ -1,4 +1,4 @@
-import { profileCompletion } from '../utils/profileSetup';
+import { resolvePostAuthDestination } from '../utils/authDestination';
 import { LoadingImage } from '../components/loading/LoadingImage';
 import { useMotionNavigate } from "../hooks/useMotionNavigate";
 import { useEffect, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from "react";
@@ -36,8 +36,8 @@ export function OtpVerification() {
   }, [otpState, verified, navigate, isAuthenticated]);
 
   useEffect(() => {
-    if (verified && isAuthenticated && isVerified && !navigated.current) { navigated.current = true; navigate(profileCompletion(user, dashboardAccount.addresses).complete ? "/home" : "/onboarding/profile", { replace: true }); }
-  }, [verified, isAuthenticated, isVerified, navigate, user, dashboardAccount.addresses]);
+    if ((verified || !otpState) && isAuthenticated && isVerified && !navigated.current) { navigated.current = true; navigate(resolvePostAuthDestination({ isAuthenticated, isVerified, user, dashboardAccount }), { replace: true }); }
+  }, [verified, otpState, isAuthenticated, isVerified, navigate, user, dashboardAccount]);
 
   useEffect(() => {
     if (secondsLeft <= 0) return;

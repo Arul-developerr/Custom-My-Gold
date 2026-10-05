@@ -173,8 +173,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const otp = currentState.current.otpState;
         if (!otp) return;
         const next = verifiedAccount(otp);
-        saveSession(next);
-        commit(next);
+        persistAccount(next, true);
+        saveSession(next, undefined, true);
+        currentState.current = next;
+        setState(next);
       },
       logout: () => {
         const previous = currentState.current;

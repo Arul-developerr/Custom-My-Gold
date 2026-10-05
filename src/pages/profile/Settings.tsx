@@ -138,7 +138,7 @@ export function ProfileSettings() {
                     className="dash-primary"
                     onClick={() => {
                       logout();
-                      navigate("/welcome");
+                      navigate("/signin", { replace: true });
                     }}
                   >
                     Sign out

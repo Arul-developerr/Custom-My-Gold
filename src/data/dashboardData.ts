@@ -299,7 +299,13 @@ export function restoreDashboardAccount(
     : [];
   return {
     ...base,
-    addresses: normalizeDefaults(addresses),
+    addresses: normalizeDefaults(addresses.map(address => ({
+      ...address,
+      line2: typeof address.line2 === 'string' ? address.line2 : '',
+      state: typeof address.state === 'string' ? address.state : '',
+      country: typeof address.country === 'string' ? address.country : '',
+      isDraft: address.isDraft === true,
+    }))),
     paymentMethods: normalizeDefaults(methods),
     savedDesigns: designs,
     readNotifications: Array.isArray(raw.readNotifications)

@@ -29,6 +29,6 @@ export function profileCompletion(user: User, addresses: DashboardAddress[]) {
   const address = setupAddress(user, addresses);
   const checks = [!!user.fullName.trim(), !personalErrors(user).dateOfBirth, !!address?.line.trim(), !!address?.city.trim(), !!address?.state?.trim(), !!address?.country?.trim(), !!address && postalValid(address.postalCode, address.country)];
   const percent = Math.round(checks.filter(Boolean).length / checks.length * 100);
-  return { percent, complete: percent === 100 && !address?.isDraft && user.profileCompleted !== false, address };
+  return { percent, complete: percent === 100 && !address?.isDraft && user.profileCompleted === true, address };
 }
 export const addressText = (address: DashboardAddress) => [address.line, address.line2, address.city, address.state, address.postalCode, address.country ?? 'India'].filter(Boolean).join(', ');

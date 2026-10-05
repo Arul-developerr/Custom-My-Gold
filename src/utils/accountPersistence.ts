@@ -19,7 +19,7 @@ interface Session {
 export function emptyAppState(): AppState {
   return {
     accountId: null, isAuthenticated: false, isVerified: false, hasSeenOnboarding: false,
-    user: { id: '', fullName: 'Gold member', email: '', phone: '', avatarInitial: 'G' },
+    user: { id: '', fullName: '', email: '', phone: '', avatarInitial: 'G', profileCompleted: false, profileSetupStep: 'personal' },
     balanceGrams: 0, orders: [], savingsPlan: null, notifications: 0, otpState: null,
     coinDraft: createCoinDraft(), cartItems: [], checkout: null,
     // Fictional checkout spending allowance, never counted as an investment.
@@ -34,6 +34,11 @@ export function accountIdentity(identifier: string) {
 }
 export const accountStateKey = (id: string) => `account:${id}:state`;
 export const accountJournalKey = (id: string) => `account:${id}:completedDemoOrders`;
+function accountIndex(): Record<string, string> {
+  const raw = loadState<unknown>('accountIndex', {});
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  return Object.fromEntries(Object.entries(raw).filter(([, id]) => typeof id === 'string' && id.length > 0));
+}
 export function accountJournal(id: string | null): Order[] {
   const stored = id ? loadState<Order[]>(accountJournalKey(id), []) : [];
   return Array.isArray(stored) ? stored : [];
@@ -41,6 +46,16 @@ export function accountJournal(id: string | null): Order[] {
 
 function restore(raw: Partial<AppState>, id: string | null): AppState {
   const base = emptyAppState();
+  const storedUser = raw.user && typeof raw.user === 'object' ? raw.user : base.user;
+  const user: User = { ...base.user, id: id ?? '' };
+  for (const key of ['fullName', 'email', 'phone', 'dateOfBirth', 'city', 'avatarInitial', 'avatarDataUrl', 'memberSince', 'profileSetupAddressId'] as const) {
+    if (typeof storedUser[key] === 'string') user[key] = storedUser[key];
+  }
+  user.profileCompleted = storedUser.profileCompleted === true;
+  user.emailVerified = storedUser.emailVerified === true;
+  user.phoneVerified = storedUser.phoneVerified === true;
+  if (['male', 'female', 'unspecified'].includes(storedUser.gender ?? '')) user.gender = storedUser.gender;
+  if (['personal', 'address', 'complete'].includes(storedUser.profileSetupStep ?? '')) user.profileSetupStep = storedUser.profileSetupStep;
   const recordedOrders = Array.isArray(raw.orders) ? raw.orders : [];
   // Recognize the complete old design-preview fixture, never arbitrary purchases.
   // Its original data remains in the migration backup. User-created orders stay intact.
@@ -57,7 +72,7 @@ function restore(raw: Partial<AppState>, id: string | null): AppState {
     ? sum + (order.type === 'Sell' ? -order.grams : order.grams) : sum, 0);
   return {
     ...base, ...raw, accountId: id,
-    user: { ...base.user, ...raw.user, id: id ?? '' },
+    user,
     balanceGrams: Number.isFinite(raw.balanceGrams) && raw.balanceGrams! >= 0
       ? Math.max(0, raw.balanceGrams! - (hasPreview ? 2.35 : 0)) : Math.max(0, ledgerBalance),
     orders, cartItems: restoreCoinCart(raw.cartItems), coinDraft: restoreCoinDraft(raw.coinDraft),
@@ -85,7 +100,7 @@ export function persistAccount(state: AppState, strict = false) {
   }, strict);
 }
 
-export function saveSession(state: AppState, previousAccountId?: string | null) {
+export function saveSession(state: AppState, previousAccountId?: string | null, strict = false) {
   const existing = loadState<Session | null>('session', null);
   // A stale tab logging out A must not overwrite a newer B session.
   if (previousAccountId && existing?.accountId && existing.accountId !== previousAccountId) return;
@@ -93,7 +108,7 @@ export function saveSession(state: AppState, previousAccountId?: string | null) 
     accountId: state.accountId, isAuthenticated: state.isAuthenticated,
     isVerified: state.isVerified, hasSeenOnboarding: state.hasSeenOnboarding, otpState: state.otpState,
   };
-  saveState('session', session);
+  saveState('session', session, strict);
 }
 
 /** Preserve legacy global data once, under its recorded owner only. Never adopt it on a new login. */
@@ -108,7 +123,7 @@ function migrateLegacy() {
     const owner = phoneSignup ? user!.phone : user?.email || user?.phone;
     if (owner) {
       const identity = accountIdentity(owner);
-      const index = loadState<Record<string, string>>('accountIndex', {});
+      const index = accountIndex();
       const id = index[identity] || user?.id || crypto.randomUUID();
       if (!loadAccount(id)) {
         const restored = restore({ ...legacy, cartItems: legacy.cartItems ?? loadState('cartItems', []) }, id);
@@ -144,21 +159,21 @@ export function initialAccountState(): AppState {
 export function verifiedAccount(otp: OtpState): AppState {
   const identifier = otp.destination.trim();
   const identity = accountIdentity(identifier);
-  const index = loadState<Record<string, string>>('accountIndex', {});
+  const index = accountIndex();
   const id = index[identity] || crypto.randomUUID();
   let account = loadAccount(id);
   if (!account) {
-    const fullName = otp.fullName?.trim() || (otp.verificationMethod === 'email' ? identifier.split('@')[0] : 'Gold member');
+    const fullName = otp.fullName?.trim() || '';
     const user: User = {
-      id, fullName, avatarInitial: fullName.charAt(0).toUpperCase() || 'G',
+      id, fullName, avatarInitial: fullName.charAt(0).toUpperCase() || 'G', profileCompleted: false, profileSetupStep: 'personal',
       email: otp.verificationMethod === 'email' ? identifier : '',
       phone: otp.verificationMethod === 'phone' ? identifier : '',
       memberSince: new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }),
     };
     account = { ...emptyAppState(), accountId: id, user };
-    persistAccount(account);
+    persistAccount(account, true);
   }
-  saveState('accountIndex', { ...index, [identity]: id });
+  saveState('accountIndex', { ...index, [identity]: id }, true);
   return { ...account, user: { ...account.user, [otp.verificationMethod === 'email' ? 'email' : 'phone']: identifier, [otp.verificationMethod === 'email' ? 'emailVerified' : 'phoneVerified']: true }, isAuthenticated: true, isVerified: true, hasSeenOnboarding: true, otpState: null };
 }
 

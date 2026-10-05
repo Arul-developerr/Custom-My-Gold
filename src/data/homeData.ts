@@ -122,8 +122,8 @@ export const HOME_HERO = {
 
 export const HOME_COIN_PROMO = {
   eyebrow: "PERSONALIZED COINS",
-  headline: "Turn Moments Into Gold Stories",
-  body: "Engrave your emotions, celebrate your loved ones, and create a coin that lives forever.",
+  headline: "Your Story in Gold",
+  body: "A personal keepsake for life's special moments.",
   cta: "Create Your Coin",
   ctaTo: "/personalized-coin",
   sideText: "A GIFT THAT LIVES FOREVER",
